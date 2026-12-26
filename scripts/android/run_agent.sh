@@ -65,6 +65,8 @@ adb emu geo fix "${GEO#*,}" "${GEO%,*}" >/dev/null 2>&1   # longitude first
 python3 scripts/fixtures.py state --app-id "$APP_ID" --platform android || exit 1
 adb shell monkey -p "$APP_ID" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 adb logcat -c; sleep 5
+# What the app talks to, if it has something of the kind (AnyLens and its PC app: apps/anylens/start.sh)
+[ ! -f "apps/${APP:-}/start.sh" ] || bash "apps/$APP/start.sh"
 [ -n "${REPLAY_TRACES:-}" ] || python3 scripts/fixtures.py start --app-id "$APP_ID" --platform android
 # map=changes: what changed since the kept map of this app, with no model. The robot maps the app
 # (scripts/android/crawl.py), scripts/map_diff.py compares it with traces/<app>/map.json, then the

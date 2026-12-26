@@ -6,13 +6,14 @@ All these settings are repository variables (Settings > Secrets and variables > 
 
 ```bash
 gh variable set FAIL_ON --body "crash replay"
-gh variable set MAX_BUDGET_USD --body 1
+gh variable set MAX_BUDGET_USD --body 2
 ```
 
 | Variable | Default | What it does |
 |---|---|---|
 | `FAIL_ON` | empty: only warn | the facts that turn a tester's job red, see below |
-| `MAX_BUDGET_USD` | `3` | Claude Code stops an agent that has spent this much. `0.40` for the demo app on Sonnet or Haiku. `0`: no limit. With `llm_base_url` there is no default, since Claude Code does not know the provider's prices. Codex, Gemini CLI and OpenCode do not report a cost while they run, so it does not stop them |
+| `MAX_TESTERS` | `2` | The most personas of one platform in one run. |
+| `MAX_BUDGET_USD` | `1` | Claude Code stops an agent that has spent this much. `0.40` for the demo app on Sonnet or Haiku. `0`: no limit. With `llm_base_url` there is no default, since Claude Code does not know the provider's prices. Codex, Gemini CLI and OpenCode do not report a cost while they run, so it does not stop them |
 | `LOOP_LIMIT` | `12` | screenshots in a row with nothing new before the agent gets no more of them. It is told halfway. `24` for `bug_report` and for the map's agent, which go back over the same screens on purpose. `0`: no limit |
 
 On 20 real testers of LocalSend, the longest stretch with nothing new was 3 screenshots, and the most expensive agent of the published runs cost $0.56. The defaults are far above both: they stop an agent that went wrong, not one that works.

@@ -1,5 +1,6 @@
 """Builds the job matrix: one row per requested persona, with its device.
 Env: PERSONAS (comma-separated ids, "all" for every persona of the platform, "none" or empty to skip it), PLATFORM (android | ios | web).
+MAX_TESTERS (most personas of one platform, no limit when empty).
 Prints <platform>=<json> for $GITHUB_OUTPUT."""
 import json
 import os
@@ -22,6 +23,9 @@ if missing:
 other = [p for p in wanted if personas[p].get("platform", platform) != platform]
 if other:  # its device settings would be silently replaced by defaults
     raise SystemExit(f"Not {platform} personas: {other}. Put them in the other platform's list.")
+most = os.environ.get("MAX_TESTERS", "").strip()   # each tester uses the plan of the owner
+if most.isdigit() and len(wanted) > int(most):
+    raise SystemExit(f"::error::{len(wanted)} {platform} testers asked, at most {most} in one run: name fewer, or raise the repository variable MAX_TESTERS")
 rows = []
 for pid in wanted:
     p = personas[pid]

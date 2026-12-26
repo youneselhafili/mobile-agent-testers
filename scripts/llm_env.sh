@@ -19,12 +19,12 @@ AGENT_SYSTEM_PROMPT=$(cat "$(dirname "${BASH_SOURCE[0]}")/../SYSTEM_PROMPT.md") 
   || { echo "SYSTEM_PROMPT.md is missing next to scripts/" >&2; return 1; }
 
 # MAX_BUDGET_USD: Claude Code stops an agent that has spent this much. A tester costs $0.13 to $0.56 on Sonnet
-# (docs/runs/), so 3 only stops one that went wrong. 0: no limit. With llm_base_url there is no default,
+# (docs/runs/), so 1 only stops one that went wrong. 0: no limit. With llm_base_url there is no default,
 # as Claude Code does not know the provider's prices. Codex and Gemini CLI report no cost: LOOP_LIMIT
 # and the 400 turns still stop them.
 AGENT_BUDGET=${MAX_BUDGET_USD:-}
 if [ -z "$AGENT_BUDGET" ] && [ -z "${LLM_BASE_URL:-}" ]; then
-  AGENT_BUDGET=3
+  AGENT_BUDGET=1
   # The demo app has two screens: a first run, or a run that scores the testers, must stay cheap
   case "${APP_ID:-} ${MODEL:-sonnet}" in "com.example.tinytodo sonnet" | "com.example.tinytodo haiku") AGENT_BUDGET=0.40 ;; esac
 fi

@@ -94,10 +94,10 @@ class SetupPowerShell(unittest.TestCase):
                 re.search(r"(?:^|\s)(?:--body|-b)(?:\s|=|$)", line),
                 f"setup.ps1 passes a secret on gh's command line: {line}",
             )
-            match = re.search(r"\|\s*gh\s+secret\s+set\s+(ARTIFACT_PASSPHRASE|\$name)\s*$", line)
+            match = re.search(r"\|\s*gh\s+secret\s+set\s+(ARTIFACT_PASSPHRASE|SOURCE_REPO_TOKEN|\$name)\s*$", line)
             self.assertIsNotNone(match, f"expected secret to be piped on stdin to gh secret set: {line}")
             targets.add(match.group(1))
-        self.assertEqual(targets, {"ARTIFACT_PASSPHRASE", "$name"})
+        self.assertEqual(targets, {"ARTIFACT_PASSPHRASE", "SOURCE_REPO_TOKEN", "$name"})
 
     def test_clears_plaintext_secret_variables_and_bstr(self):
         self.assertIn("Remove-Variable passphrase", self.script)
@@ -120,7 +120,7 @@ class SetupPowerShell(unittest.TestCase):
     def test_says_what_setup_sh_says_after_the_choice_and_at_the_end(self):
         self.assertIn("Claude Code is not installed here", self.script)
         self.assertIn("like a $kind does", self.script)
-        self.assertIn("bash scripts/collect.sh", self.script)
+        self.assertIn("rapport.ps1", self.script)
 
 
 if __name__ == "__main__":

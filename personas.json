@@ -1,5 +1,23 @@
 [
   {
+    "id": "salma",
+    "platform": "android",
+    "profile": "Student in Casablanca, 22, phone in Arabic with large text, never used a phone as a webcam, reads before she taps, holds the phone upright.",
+    "goal": "Start the camera for the PC without help, put her name in Arabic on the picture as a watermark, choose a filter and take a photo.",
+    "locale": "ar-MA",
+    "geo": [33.5731, -7.5898],
+    "device": {"name": "Pixel 7, Android 14, 150% font", "profile": "pixel_7", "android_api": 34, "font_scale": 1.5, "theme": "light"}
+  },
+  {
+    "id": "mehdi",
+    "platform": "android",
+    "profile": "Streamer in Rabat, 27, old small phone in French, dark mode, in a hurry, always keeps the phone on its side in a holder.",
+    "goal": "Refuse the camera at first and find the way back, then try every tool and every quality with the phone on its side.",
+    "locale": "fr-MA",
+    "geo": [34.0209, -6.8416],
+    "device": {"name": "Small phone, Android 10", "profile": "Nexus 5X", "android_api": 29, "font_scale": 1.3, "theme": "dark"}
+  },
+  {
     "id": "anna",
     "platform": "android",
     "profile": "Retired teacher, 68, low patience with jargon, uses large text.",

@@ -57,6 +57,18 @@ def state(root):
     return [tuple(n.get(k, "") for k in keys) for n in root.iter("node") if n.get("package") != "com.android.systemui"]
 
 
+def drawn(root, img, app_id):
+    """Extra parts of the state for an app that draws its own screen (a game, or egui as in AnyLens): its
+    tree names nothing and never changes, so without this every screenshot would count as the same one.
+    A coarse grey copy of the picture, below the status bar. Empty for any other app."""
+    mine = [n for n in root.iter("node") if app_id and n.get("package") == app_id]
+    if not mine or any((n.get("text") or n.get("content-desc") or "").strip() for n in mine):
+        return []
+    w, h = img.size
+    small = img.convert("L").crop((0, h // 20, w, h)).resize((16, 32))
+    return [bytes(v // 32 for v in small.tobytes()).hex()]
+
+
 def texts(root):
     """Every text on the screen, once, in document order."""
     found = (" ".join((n.get(k) or "").split()) for n in root.iter("node") for k in ("text", "content-desc"))
@@ -96,6 +108,9 @@ def main(argv=None):
     listed = elements(root, w, h)
     for line in listed:
         print(line)
+    picture = drawn(root, img, os.environ.get("APP_ID", ""))
+    if picture:
+        print("The app draws this screen itself, so its controls are not listed: read their positions on the picture and multiply them by 2.")
     check = None
     try:
         memo = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "density_dpi"
@@ -114,7 +129,7 @@ def main(argv=None):
              and ("ActivityManager" not in x or "ANR in" in x)]
     if lines:
         print("ERRORS SINCE LAST SCREENSHOT:\n" + "\n".join(lines[-15:]))
-    warning = progress.note(nn, state(root), texts(root), check, progress.android_problems(crash, os.environ.get("APP_ID", "")))
+    warning = progress.note(nn, state(root) + picture, texts(root), check, progress.android_problems(crash, os.environ.get("APP_ID", "")))
     if warning:
         print(warning)
 

@@ -3,7 +3,9 @@
 # 1. creates the key pair that encrypts results (private half stays on this PC)
 # 2. sets the ARTIFACT_PASSPHRASE secret
 # 3. asks for your Claude token (subscription) or API key and stores it as a secret
-# 4. commits and pushes the public key
+# 4. asks for the GitHub token that reads the private code of the app under test, and stores it as a secret
+# 5. commits and pushes the public key
+param([string]$App = "anylens")
 $ErrorActionPreference = "Continue"
 if (-not (Get-Command gh -ErrorAction SilentlyContinue)) { Write-Host "Install the GitHub CLI: winget install --id GitHub.cli"; exit 1 }
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) { Write-Host "Install Git: winget install --id Git.Git"; exit 1 }
@@ -76,13 +78,40 @@ if (($secrets -notcontains "CLAUDE_CODE_OAUTH_TOKEN") -and ($secrets -notcontain
   Write-Host "Secret $name set"
 }
 
+# The code of the app is in another repository. When that one is private, the run needs a token that only reads it
+$source = (Get-Content -Raw -Encoding UTF8 (Join-Path (Join-Path "apps" $App) "app.json") | ConvertFrom-Json).source_repo
+if ($source -and ($source -ne $repo) -and ($secrets -notcontains "SOURCE_REPO_TOKEN") -and ((gh repo view $source --json visibility -q .visibility) -ne "PUBLIC")) {
+  Write-Host ""
+  Write-Host "Access to the code of $source (private). Create a token that only reads it:"
+  Write-Host "  1) open https://github.com/settings/personal-access-tokens/new"
+  Write-Host "  2) Repository access: Only select repositories, then $source"
+  Write-Host "  3) Permissions: add Contents, Read-only. Nothing else. Then Generate token"
+  while ($true) {
+    $secure = Read-Host "Paste it (hidden)" -AsSecureString
+    $bstr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure)
+    try { $plain = [Runtime.InteropServices.Marshal]::PtrToStringAuto($bstr) -replace '\s', '' }
+    finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($bstr) }
+    if (-not $plain) { Write-Host "Nothing pasted, try again."; continue }
+    # one read of the code with this token alone, so that a wrong one does not cost a run
+    $status = 0
+    try {
+      $status = [int](Invoke-WebRequest -Uri "https://api.github.com/repos/$source/contents/" -Headers @{ Authorization = "Bearer $plain"; "User-Agent" = "setup" } -TimeoutSec 15 -UseBasicParsing -ErrorAction Stop).StatusCode
+    } catch { }
+    if ($status -eq 200) { break }
+    Write-Host "This token cannot read the code of ${source}: check steps 2 and 3, then paste it again."
+  }
+  $plain | gh secret set SOURCE_REPO_TOKEN
+  Remove-Variable plain
+  Write-Host "Secret SOURCE_REPO_TOKEN set"
+}
+
 git add results_public.pem
 git diff --cached --quiet
 if ($LASTEXITCODE -ne 0) { git commit -qm "Add results public key"; git push -q; Write-Host "Public key committed and pushed" }
 Write-Host ""
-Write-Host "Done. Run the demo (2 Android + 2 iOS testers on the demo app, about 20 min):"
+Write-Host "Done. Nothing has run yet. This starts two testers, on your Claude plan:"
 Write-Host "  gh workflow run agent-testers.yml"
 Write-Host "Follow it:"
 Write-Host "  gh run watch"
-Write-Host "Then download and decrypt the reports:"
-Write-Host "  bash scripts/collect.sh (gh run list --workflow agent-testers.yml -L 1 --json databaseId -q '.[0].databaseId')"
+Write-Host "Then open the report:"
+Write-Host "  powershell -ExecutionPolicy Bypass -File .\rapport.ps1"

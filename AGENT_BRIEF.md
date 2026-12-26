@@ -60,4 +60,6 @@ Write both files with the Write tool (writing through the shell is blocked).
    - Device-specific layout problems (same format, shorter).
    - The persona's opinion in their own words: would they keep the app? score /10.
 2. `results/<persona>/findings.json`:
-   `{"score": 7, "issues": [{"title": "...", "severity": "major", "screen": "Sign-up", "screens": ["05", "06"]}]}`
+   `{"score": 7, "opinion_darija": "...", "issues": [{"title": "...", "severity": "major", "screen": "Sign-up", "screens": ["05", "06"], "darija": "...", "steps_darija": "...", "fix_darija": "..."}]}`
+   `title` in English. The Darija texts are what the owner of the app reads: simple Moroccan Darija in Arabic
+   letters, one or two short sentences for what goes wrong, how to see it again and what to change.

@@ -1,0 +1,9 @@
+{
+  "source_repo": "youneselhafili/AnyLens-code",
+  "app_dir": ".",
+  "app_id": "com.younes.phonecam",
+  "android_build": "bash \"$GITHUB_WORKSPACE/apps/anylens/build.sh\"",
+  "apk_path": "android/app/build/outputs/apk/debug/app-debug.apk",
+  "android_personas": "salma,mehdi",
+  "brief": "briefs/anylens.md"
+}
