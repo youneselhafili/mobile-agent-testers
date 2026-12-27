@@ -8,6 +8,10 @@
 
 مبني على [mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers) ديال Pierre Raffalli، برخصة [MIT](LICENSE).
 
+[<img src="assets/testers-20.gif" alt="20 تيليفون كيجربو نفس التطبيق، وكل مختبر كيكتب الأغلاط اللي لقا" width="800">](assets/testers-20.mp4)
+
+[الفيديو بالصوت، 32 ثانية](assets/testers-20.mp4). التطبيق والأغلاط اللي فيه غير مثال مخترع. التجربة كتبدا بجوج مختبرين، و[كتقدر تزيد](#شحال-كيستهلك).
+
 </div>
 
 <div dir="rtl">
