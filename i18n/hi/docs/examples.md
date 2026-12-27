@@ -67,4 +67,4 @@ gh workflow run agent-testers.yml -f app_dir=. -f app_id=com.ichi2.anki -f brief
 
 [flutter/packages के उदाहरण ऐप](https://github.com/flutter/packages/tree/main/packages/animations/example) में Pixel 7 पर एक एजेंट और फ़्रेंच भाषा वाले iPhone SE पर दूसरे ने एक ही टाइपो रिपोर्ट किया, "Streamling your courses" ([line 110](https://github.com/flutter/packages/blob/main/packages/animations/example/lib/shared_axis_transition.dart#L110)), और Android वाले ने देखा कि ऐप dark mode को अनदेखा करता है। 19 मिनट, $0.47 मॉडल खर्चा।
 
-अपने ऐप पर चलाया? [जो मिला वह साझा करें](https://github.com/pierridotite/mobile-agent-testers/issues/new?title=Finding:%20) और वह [रनों](../../../docs/runs/) में जुड़ता है। अगर आप इनमें से किसी ऐप के मालिक हैं और कोई नतीजा ग़लत लगे, issue खोलें; उसे ठीक करके दोबारा चलाया जाता है।
+अपने ऐप पर चलाया? [जो मिला वह साझा करें](https://github.com/youneselhafili/mobile-agent-testers/issues/new?title=Finding:%20) और वह [रनों](../../../docs/runs/) में जुड़ता है। अगर आप इनमें से किसी ऐप के मालिक हैं और कोई नतीजा ग़लत लगे, issue खोलें; उसे ठीक करके दोबारा चलाया जाता है।

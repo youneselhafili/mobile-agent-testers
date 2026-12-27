@@ -93,7 +93,7 @@ class DraftIssuesEndToEnd(unittest.TestCase):
         self.assertIn("Dry run: 3 draft issues shown, none created.", proc.stdout)
 
     def test_credit_line_and_how_to_remove_it(self):
-        line = "Tested with [mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers)."
+        line = "Tested with [mobile-agent-testers](https://github.com/youneselhafili/mobile-agent-testers)."
         proc = self.run_cli(str(self.run_dir), env_extra={"SUMMARY_CREDIT": "1"})
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertEqual(proc.stdout.count(line), 3)

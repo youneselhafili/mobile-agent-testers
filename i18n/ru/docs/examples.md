@@ -67,4 +67,4 @@ gh workflow run agent-testers.yml -f app_dir=. -f app_id=com.ichi2.anki -f brief
 
 В [примере приложения flutter/packages](https://github.com/flutter/packages/tree/main/packages/animations/example) агент на Pixel 7 и другой на iPhone SE на французском каждый сообщили об одной и той же опечатке, "Streamling your courses" ([строка 110](https://github.com/flutter/packages/blob/main/packages/animations/example/lib/shared_axis_transition.dart#L110)), а android-агент заметил, что приложение игнорирует тёмную тему. 19 минут, $0.47 расхода модели.
 
-Прогнали на своём приложении? [Поделитесь находками](https://github.com/pierridotite/mobile-agent-testers/issues/new?title=Finding:%20), и это попадёт в [прогоны](../../../docs/runs/). Если вы поддерживаете одно из этих приложений и считаете находку ошибочной, откройте issue — её исправят и прогон повторят.
+Прогнали на своём приложении? [Поделитесь находками](https://github.com/youneselhafili/mobile-agent-testers/issues/new?title=Finding:%20), и это попадёт в [прогоны](../../../docs/runs/). Если вы поддерживаете одно из этих приложений и считаете находку ошибочной, откройте issue — её исправят и прогон повторят.

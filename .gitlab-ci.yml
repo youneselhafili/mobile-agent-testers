@@ -79,7 +79,7 @@ android-testers:
       test -s results_public.pem || { echo "results_public.pem is missing: run ./setup.sh first"; exit 1; }
       TEMPLATE_KEY=3852fd09efc2d4fca26e8154e0595b241b82b850ddcc78bbee2961b03fb3a551
       KEY=$(sha256sum results_public.pem | cut -d' ' -f1)
-      [ "$KEY" != "$TEMPLATE_KEY" ] || [ "$CI_PROJECT_PATH" = pierridotite/mobile-agent-testers ] || { echo "results_public.pem is still the template's key: run ./setup.sh, which creates your key and commits it"; exit 1; }
+      [ "$KEY" != "$TEMPLATE_KEY" ] || { echo "results_public.pem is still the template's key: run ./setup.sh, which creates your key and commits it"; exit 1; }
     - bash scripts/build/android.sh "$APP_DIR" "$FRAMEWORK"
     # The persona's settings come from personas.json for $PERSONA, through the same
     # matrix.py the GitHub plan job uses, with the same variable names as its env.

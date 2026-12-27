@@ -1,11 +1,6 @@
 mobile-agent-testers
-Copyright (c) 2026 Pierre Raffalli
-https://github.com/pierridotite/mobile-agent-testers
 
-Released under the MIT license (see LICENSE). If you copy or redistribute the
-code, keep the copyright notice and the license text.
+Released under the MIT license. The copyright lines and the license text are in LICENSE:
+keep both if you copy or redistribute the code.
 
-If you use it in a product, a paper or a talk, a link to the repository is
-appreciated. CITATION.cff gives the reference.
-
-This copy has changes by Younes Elhafili (c) 2026, under the same license. README.md lists them.
+This copy has changes by Younes Elhafili. README.md lists them.

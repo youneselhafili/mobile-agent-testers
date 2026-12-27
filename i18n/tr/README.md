@@ -6,23 +6,14 @@
 
 **20 farklı telefonda aynı anda çalışan 20 yapay zekâ tester, GitHub'ın ücretsiz runner'larında.**
 
-[![Tests](https://github.com/pierridotite/mobile-agent-testers/actions/workflows/tests.yml/badge.svg)](https://github.com/pierridotite/mobile-agent-testers/actions/workflows/tests.yml)
-[![Stars](https://img.shields.io/github/stars/pierridotite/mobile-agent-testers?style=flat)](https://github.com/pierridotite/mobile-agent-testers/stargazers)
+[![Tests](https://github.com/youneselhafili/mobile-agent-testers/actions/workflows/tests.yml/badge.svg)](https://github.com/youneselhafili/mobile-agent-testers/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](../../LICENSE)
 ![iOS + Android](https://img.shields.io/badge/platforms-iOS%20%2B%20Android-blue)
 ![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-orange)
-[![Paper](https://img.shields.io/badge/paper-Explore--Compile--Replay-18181B)](https://doi.org/10.5281/zenodo.24565285)
 
-**[Örnekler](docs/examples.md)** · **[Dashboard demosu](https://pierridotite.github.io/mobile-agent-testers/)** · **[Karşılaştırma](../../docs/compare.md)** · **[SSS](docs/faq.md)** · **[Personalar](../../personas.json)** · **[Katkıda bulunun](../../CONTRIBUTING.md)**
+**[Örnekler](docs/examples.md)** · **[Karşılaştırma](../../docs/compare.md)** · **[SSS](docs/faq.md)** · **[Personalar](../../personas.json)** · **[Katkıda bulunun](../../CONTRIBUTING.md)**
 
 <sub>[English](../../README.md) · [简体中文](../zh-CN/README.md) · [日本語](../ja/README.md) · [Español](../es/README.md) · [Português](../pt-BR/README.md) · [Tiếng Việt](../vi/README.md) · Türkçe · [Deutsch](../de/README.md) · [हिन्दी](../hi/README.md) · [한국어](../ko/README.md) · [العربية](../ar/README.md) · [Русский](../ru/README.md) · [Bahasa Indonesia](../id/README.md) · [Italiano](../it/README.md) · [Svenska](../sv/README.md) · [Polski](../pl/README.md) · [Shqip](../sq/README.md) · [繁體中文](../zh-TW/README.md) · [मराठी](../mr/README.md)</sub>
-
-<sub>ECR üzerine kurulu agent tester ailesinin parçası: **mobile-agent-testers** · [web-agent-testers](https://github.com/pierridotite/web-agent-testers) · [Explore-Compile-Replay](https://github.com/pierridotite/explore-compile-replay) · [ana sayfa](https://pierridotite.github.io/explore-compile-replay/)</sub>
-
-<a href="https://www.linkedin.com/in/pierre-raffalli/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/linkedin-follow-dark.svg"><img src="../../assets/linkedin-follow-light.svg" alt="Follow Pierre Raffalli on LinkedIn" width="250" height="40"></picture></a>
-<a href="https://doi.org/10.5281/zenodo.24565285"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/paper-button-dark.svg"><img src="../../assets/paper-button-light.svg" alt="Read the ECR paper on Zenodo" width="250" height="40"></picture></a><br>
-<a href="https://trendshift.io/repositories/371956?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-371956" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/371956/daily?language=Python" alt="pierridotite%2Fmobile-agent-testers | Trendshift" width="250" height="55"/></a>
-<a href="https://trendshift.io/repositories/371956?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-371956" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/371956/daily" alt="pierridotite%2Fmobile-agent-testers | Trendshift" width="250" height="55"/></a>
 
 <sub>Bu sayfa İngilizce README'nin çevirisidir ve güncel olmayabilir. Esas sürüm [README.md](../../README.md) dosyasıdır.</sub>
 
@@ -40,13 +31,10 @@ Flutter, React Native, Expo, native Kotlin ve Swift, Kotlin Multiplatform, Capac
 
 **Ne değildir.** Ödeme, giriş veya veri bütünlüğü için yazılan E2E testlerinin yerini tutmaz: ajan çalıştırmaları deterministik değildir ve bir bulgu yanlış olabilir, bu yüzden onları engellemeyen adımlar olarak tutun. Kapsam garantisi vermez, uygulamanızın performans ya da güvenlik testi değildir ve bakımsız çalışmaz: brief'ler ve saklanan izler uygulamanızla birlikte güncellenir. [docs/scope.md](../../docs/scope.md)
 
-> [!TIP]
-> **Bir web sitesini mi test ediyorsunuz?** [web-agent-testers](https://github.com/pierridotite/web-agent-testers), Claude Code üzerinden kullanıcı profillerine bürünen tester'ları masaüstü ve telefon tarayıcılarında çalıştırır ve her yolu bir Playwright testine dönüştürür.
-
 ## Hızlı başlangıç
 
 ```bash
-gh repo create my-testers --public --template pierridotite/mobile-agent-testers --clone
+gh repo clone youneselhafili/mobile-agent-testers my-testers
 cd my-testers && ./setup.sh           # anahtar çifti + secret'lar + Claude token'ı (Windows: .\setup.ps1)
 gh workflow run agent-testers.yml     # demo: 2 Android + 2 iOS tester, ~20 dk
 bash scripts/collect.sh <run id>      # raporların şifresini çözer, tekrarları gruplar: runs/<id>/SUMMARY.md
@@ -62,7 +50,7 @@ gh workflow run agent-testers.yml -f source_repo=you/app -f app_id=com.you.app \
 Ya da uygulamanız için kurulumu Claude'a bırakabilirsiniz:
 
 ```
-/plugin marketplace add pierridotite/mobile-agent-testers
+/plugin marketplace add youneselhafili/mobile-agent-testers
 /plugin install mobile-agent-testers@mobile-agent-testers
 ```
 
@@ -124,26 +112,15 @@ Maestro ya da Appium sizin yazdığınız testleri çalıştırır. Bu ajanlar i
 
 ## Tüm ekranları tek haritada görün
 
-<a href="https://pierridotite.github.io/mobile-agent-testers/"><img src="../../assets/dashboard.png" alt="Dashboard: uygulamanın tüm ekranları bir haritada, her okta test eden başına renkli bir şerit, her ekranda bir ısı haritası, sağda seçili ekran" width="100%"></a>
+<img src="../../assets/dashboard.png" alt="Dashboard: uygulamanın tüm ekranları bir haritada, her okta test eden başına renkli bir şerit, her ekranda bir ısı haritası, sağda seçili ekran" width="100%">
 
 Test edenlerin ulaştığı tüm ekranlar; her birinin yolu kendi renginde, dokundukları yerler bir ısı haritasında. Device menüsünden bir cihaz seçerek ekranları onun biçiminde (telefon veya tablet) ve kendi ısı haritasıyla görün. Bir ekrana yorum ekleyin ya da o ekrandaki hatayı bir kontrole dönüştürün.
-
-<p align="center"><a href="https://pierridotite.github.io/mobile-agent-testers/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/demo-try-dark.svg"><img src="../../assets/demo-try-light.svg" alt="Demoyu tarayıcınızda deneyin" width="190" height="54"></picture></a></p>
 
 Kendi çalıştırmanızda: `python3 scripts/dashboard.py runs/<id>`. Kendi makinenizde çalışır ve sonuçlar makinenizden hiç çıkmaz ([docs/dashboard.md](../../docs/dashboard.md)).
 
 ## Her hata bir teste dönüşür
 
 Bir hata bulan test eden, hiçbir betiğin yazmayacağı bir yol izlemiştir. Her Android test edeni bu yolu bir iz olarak saklar; her dokunuş, parmağın altındaki öğenin adıyla kaydedilir. `-f replay_path=true` ile yol, ajan biter bitmez aynı telefonda modelsiz yeniden oynatılır. Haritada eklenen bir kontrol hatayı testin parçası yapar: hata durdukça yeniden oynatma `bug`, düzeldiğinde `fixed` der ([docs/replay.md](../../docs/replay.md)).
-
-İzler, bir ajanın yolunu bir [Maestro](https://maestro.dev) akışına derleyen açık formatım Explore-Compile-Replay'i (ECR) izler. Şimdilik yalnızca Android. ECR'nin kendi deposu ve bir makalesi var; makale, bu test ajanlarının LocalSend'de kaydettiği izlerle ölçüm yaptı: eklenen hiçbir gerileme yeşil bitmedi ve yeniden yazılmış bir metin yüzünden bozulan 26 izden 25'i için tek adımlık bir onarım kabul edildi.
-
-<p align="center">
-<a href="https://doi.org/10.5281/zenodo.24565285"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/paper-button-dark.svg"><img src="../../assets/paper-button-light.svg" alt="Read the ECR paper on Zenodo" width="250" height="40"></picture></a>
-<a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/ecr-repo-button-dark.svg"><img src="../../assets/ecr-repo-button-light.svg" alt="Open the ECR repository on GitHub" width="250" height="40"></picture></a>
-<br>
-<sub><a href="https://github.com/pierridotite/explore-compile-replay#paper">Atıf yap (BibTeX)</a></sub>
-</p>
 
 ## Gerçek çalıştırmalar
 
@@ -162,32 +139,12 @@ Açık kaynak uygulamalarda yapılmış gerçek çalıştırmalar; hiçbir hata 
 
 LocalSend'de bulunan 46 hatanın 34'ünün yazı boyutu ya da erişilebilirlikle bir ilgisi yoktu: bozuk akışlar, hata vermeden başarısız olan işlemler, eksik çeviriler ve tablet düzenleri. Ekran görüntüleri, tüm bulgular ve çalıştırmaları tekrarlamak için gereken komutlar: [docs/examples.tr.md](docs/examples.md).
 
-**Kendi uygulamanızı mı test ettiniz?** [Bu listeye ekleyin](https://github.com/pierridotite/mobile-agent-testers/issues/new?template=show-your-app.yml): uygulama, telefonlar, ajanların bulduğu şeyler ve herkese açık bir bağlantı (çalıştırmanız ya da uygulamanın deposunda açtığınız issue). Geliştiricisine bildirilmiş bir hatası olan uygulamalar önce gelir. Listeye girince README'nize [rozeti](../../docs/share.md#the-badge) ekleyin.
-
 ## Katkıda bulunun
 
-[Alınmaya hazır issue'lar var](https://github.com/pierridotite/mobile-agent-testers/issues/9), bazıları [good first issue](https://github.com/pierridotite/mobile-agent-testers/labels/good%20first%20issue): yeni personalar, başka bir ajan CLI'ı, GitLab CI, çeviriler. İki kişi aynı şeyi yapmasın diye aldığınız issue'ya yorum yazın. [CONTRIBUTING.md](../../CONTRIBUTING.md) her birinin nereden başladığını ve çevrimdışı nasıl test edileceğini anlatır. Pull request'iniz birleştirildi mi ya da kendi uygulamanızda mı denediniz? [Çalışmanızı gösterin](../../docs/share.md).
-
-## Ekipler için barındırılan sürüm (araştırılıyor)
-
-Buradaki workflow ücretsiz, açık kaynak ve eksiksiz kalmaya devam edecek. Private uygulamaları olan ekipler için barındırılan bir sürüm üzerinde çalışıyorum. Bu sürüm; macOS runner'larını (private bir repoda GitHub her macOS dakikasını on dakika olarak hesaplar) ve raporların ürün yöneticileri dahil tüm ekiple paylaşılabileceği bir web panelini içerecek.
-
-Bu, ekibinizin işine yarar mı? [Üç soruyu cevaplayın](https://github.com/pierridotite/mobile-agent-testers/issues/new?template=teams.yml) ya da [LinkedIn'den bana yazın](https://www.linkedin.com/in/pierre-raffalli/). Kendi uygulamanızda zaten denediniz mi? [Neler bulduğunuzu ve nerede takıldığınızı paylaşın](https://github.com/pierridotite/mobile-agent-testers/issues/new?template=usage-feedback.yml).
-
-## Yıldız geçmişi
-
-<a href="https://star-history.com/#pierridotite/mobile-agent-testers&Date"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date&theme=dark"><img src="https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date" alt="Star History Chart"></picture></a>
+[CONTRIBUTING.md](../../CONTRIBUTING.md)
 
 ## Teşekkürler
 
 [Claude Code](https://docs.claude.com/en/docs/claude-code) ·
 [AXe](https://github.com/cameroncooke/axe) ·
 [android-emulator-runner](https://github.com/ReactiveCircus/android-emulator-runner)
-
-## Katkıda bulunanlar
-
-Katkıda bulunan herkese teşekkürler. Siz de yardım etmek ister misiniz? [Buradan başlayın](../../CONTRIBUTING.md).
-
-<a href="https://github.com/pierridotite/mobile-agent-testers/graphs/contributors"><img src="https://contrib.rocks/image?repo=pierridotite/mobile-agent-testers" alt="Contributors" /></a>
-
-Geliştiren: Pierre Raffalli · [LinkedIn](https://www.linkedin.com/in/pierre-raffalli/) · [GitHub](https://github.com/pierridotite) · MIT lisansı

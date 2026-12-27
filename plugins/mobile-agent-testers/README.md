@@ -13,13 +13,13 @@ Multiplatform, Capacitor and .NET MAUI, or any app you can build yourself.
 Install:
 
 ```
-/plugin marketplace add pierridotite/mobile-agent-testers
+/plugin marketplace add youneselhafili/mobile-agent-testers
 /plugin install mobile-agent-testers@mobile-agent-testers
 ```
 
 Then ask Claude: "set up mobile agent testers for my app". You create the
 testers repo yourself from the template's
-[Quick start](https://github.com/pierridotite/mobile-agent-testers#quick-start);
+[Quick start](https://github.com/youneselhafili/mobile-agent-testers#quick-start);
 the `setup` skill then points it at your app, writes personas for your
 audience and runs the first batch.
 
@@ -28,6 +28,5 @@ there. The plugin downloads no code: it runs `gh` and `git` in the testers repo 
 It never reads your credentials: you type them into the setup script in your
 own terminal.
 
-Template and full docs: https://github.com/pierridotite/mobile-agent-testers
-Made by Pierre Raffalli: [GitHub](https://github.com/pierridotite) · [LinkedIn](https://www.linkedin.com/in/pierre-raffalli/)
-License: MIT
+Template and full docs: https://github.com/youneselhafili/mobile-agent-testers
+License: MIT, see LICENSE in that repository

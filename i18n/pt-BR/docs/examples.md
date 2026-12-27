@@ -67,4 +67,4 @@ gh workflow run agent-testers.yml -f app_dir=. -f app_id=com.ichi2.anki -f brief
 
 No [app de exemplo do flutter/packages](https://github.com/flutter/packages/tree/main/packages/animations/example), um agente num Pixel 7 e outro num iPhone SE em francês relataram, cada um, o mesmo erro de digitação, "Streamling your courses" ([linha 110](https://github.com/flutter/packages/blob/main/packages/animations/example/lib/shared_axis_transition.dart#L110)), e o do Android percebeu que o app ignora o modo escuro. 19 minutos, US$ 0,47 de uso do modelo.
 
-Rodou no seu app? [Compartilhe o que ele encontrou](https://github.com/pierridotite/mobile-agent-testers/issues/new?title=Finding:%20) e isso entra nas [execuções](../../../docs/runs/). Se você mantém um desses apps e acha que um bug relatado está errado, abra uma issue: ele é corrigido e a execução é refeita.
+Rodou no seu app? [Compartilhe o que ele encontrou](https://github.com/youneselhafili/mobile-agent-testers/issues/new?title=Finding:%20) e isso entra nas [execuções](../../../docs/runs/). Se você mantém um desses apps e acha que um bug relatado está errado, abra uma issue: ele é corrigido e a execução é refeita.

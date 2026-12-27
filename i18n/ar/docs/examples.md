@@ -67,4 +67,4 @@ gh workflow run agent-testers.yml -f app_dir=. -f app_id=com.ichi2.anki -f brief
 
 في [التطبيق المثال في flutter/packages](https://github.com/flutter/packages/tree/main/packages/animations/example)، أبلغ وكيل على Pixel 7 وآخر على iPhone SE بالفرنسية، كلٌّ على حدة، عن الخطأ الإملائي نفسه، "Streamling your courses" ([السطر 110](https://github.com/flutter/packages/blob/main/packages/animations/example/lib/shared_axis_transition.dart#L110))، ولاحظ وكيل Android أن التطبيق يتجاهل الوضع الداكن. 19 دقيقة، و0.47 دولار من استهلاك النموذج.
 
-شغّلته على تطبيقك؟ [شارك ما وجده](https://github.com/pierridotite/mobile-agent-testers/issues/new?title=Finding:%20) فيُضاف إلى [التشغيلات](../../../docs/runs/). وإن كنت تشرف على أحد هذه التطبيقات وترى أن إحدى النتائج خاطئة، فافتح مشكلة لتُصحَّح ويُعاد التشغيل.
+شغّلته على تطبيقك؟ [شارك ما وجده](https://github.com/youneselhafili/mobile-agent-testers/issues/new?title=Finding:%20) فيُضاف إلى [التشغيلات](../../../docs/runs/). وإن كنت تشرف على أحد هذه التطبيقات وترى أن إحدى النتائج خاطئة، فافتح مشكلة لتُصحَّح ويُعاد التشغيل.

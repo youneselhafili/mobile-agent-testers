@@ -6,23 +6,14 @@
 
 **20 penguji AI pada 20 ponsel berbeda, secara paralel, di runner gratis GitHub.**
 
-[![Tests](https://github.com/pierridotite/mobile-agent-testers/actions/workflows/tests.yml/badge.svg)](https://github.com/pierridotite/mobile-agent-testers/actions/workflows/tests.yml)
-[![Stars](https://img.shields.io/github/stars/pierridotite/mobile-agent-testers?style=flat)](https://github.com/pierridotite/mobile-agent-testers/stargazers)
+[![Tests](https://github.com/youneselhafili/mobile-agent-testers/actions/workflows/tests.yml/badge.svg)](https://github.com/youneselhafili/mobile-agent-testers/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](../../LICENSE)
 ![iOS + Android](https://img.shields.io/badge/platforms-iOS%20%2B%20Android-blue)
 ![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-orange)
-[![Paper](https://img.shields.io/badge/paper-Explore--Compile--Replay-18181B)](https://doi.org/10.5281/zenodo.24565285)
 
-**[Contoh](docs/examples.md)** · **[Demo dashboard](https://pierridotite.github.io/mobile-agent-testers/)** · **[Perbandingan](../../docs/compare.md)** · **[FAQ](docs/faq.md)** · **[Persona](../../personas.json)** · **[Berkontribusi](../../CONTRIBUTING.md)**
+**[Contoh](docs/examples.md)** · **[Perbandingan](../../docs/compare.md)** · **[FAQ](docs/faq.md)** · **[Persona](../../personas.json)** · **[Berkontribusi](../../CONTRIBUTING.md)**
 
 <sub>[English](../../README.md) · [简体中文](../zh-CN/README.md) · [日本語](../ja/README.md) · [Español](../es/README.md) · [Português](../pt-BR/README.md) · [Tiếng Việt](../vi/README.md) · [Türkçe](../tr/README.md) · [Deutsch](../de/README.md) · [हिन्दी](../hi/README.md) · [한국어](../ko/README.md) · [العربية](../ar/README.md) · [Русский](../ru/README.md) · Bahasa Indonesia · [Italiano](../it/README.md) · [Svenska](../sv/README.md) · [Polski](../pl/README.md) · [Shqip](../sq/README.md) · [繁體中文](../zh-TW/README.md) · [मराठी](../mr/README.md)</sub>
-
-<sub>Bagian dari agent tester yang dibangun di atas ECR: **mobile-agent-testers** · [web-agent-testers](https://github.com/pierridotite/web-agent-testers) · [Explore-Compile-Replay](https://github.com/pierridotite/explore-compile-replay) · [beranda](https://pierridotite.github.io/explore-compile-replay/)</sub>
-
-<a href="https://www.linkedin.com/in/pierre-raffalli/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/linkedin-follow-dark.svg"><img src="../../assets/linkedin-follow-light.svg" alt="Follow Pierre Raffalli on LinkedIn" width="250" height="40"></picture></a>
-<a href="https://doi.org/10.5281/zenodo.24565285"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/paper-button-dark.svg"><img src="../../assets/paper-button-light.svg" alt="Read the ECR paper on Zenodo" width="250" height="40"></picture></a><br>
-<a href="https://trendshift.io/repositories/371956?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-371956" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/371956/daily?language=Python" alt="pierridotite%2Fmobile-agent-testers | Trendshift" width="250" height="55"/></a>
-<a href="https://trendshift.io/repositories/371956?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-371956" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/371956/daily" alt="pierridotite%2Fmobile-agent-testers | Trendshift" width="250" height="55"/></a>
 
 <sub>Halaman ini diterjemahkan dari bahasa Inggris dan mungkin sedikit tertinggal; sumber utamanya adalah [README.md](../../README.md).</sub>
 
@@ -41,13 +32,10 @@ dan .NET MAUI.
 
 **Apa yang bukan.** Bukan pengganti tes E2E untuk pembayaran, login, atau integritas data: run agen tidak deterministik dan sebuah temuan bisa salah, jadi jangan jadikan pemblokir. Tidak menjamin cakupan, bukan tes performa atau keamanan aplikasi Anda, dan tetap butuh perawatan: brief dan trace yang disimpan mengikuti aplikasi Anda. [docs/scope.md](../../docs/scope.md)
 
-> [!TIP]
-> **Menguji situs web?** [web-agent-testers](https://github.com/pierridotite/web-agent-testers) menjalankan penguji yang memainkan persona di browser desktop dan ponsel dari Claude Code, lalu mengubah setiap jalur menjadi tes Playwright.
-
 ## Mulai cepat
 
 ```bash
-gh repo create my-testers --public --template pierridotite/mobile-agent-testers --clone
+gh repo clone youneselhafili/mobile-agent-testers my-testers
 cd my-testers && ./setup.sh           # key pair + secrets + Claude token (Windows: .\setup.ps1)
 gh workflow run agent-testers.yml     # demo: 2 Android + 2 iOS testers, ~20 min
 bash scripts/collect.sh <run id>      # decrypts reports, writes runs/<id>/SUMMARY.md
@@ -60,7 +48,7 @@ gh workflow run agent-testers.yml -f source_repo=you/app -f app_id=com.you.app \
   -f android_personas=anna,malik -f ios_personas=clara,jonas
 ```
 
-Atau biarkan Claude yang mengaturnya untuk Anda: `/plugin marketplace add pierridotite/mobile-agent-testers`, lalu `/plugin install mobile-agent-testers@mobile-agent-testers`.
+Atau biarkan Claude yang mengaturnya untuk Anda: `/plugin marketplace add youneselhafili/mobile-agent-testers`, lalu `/plugin install mobile-agent-testers@mobile-agent-testers`.
 
 Semua input (build, brief, laporan bug, model yang lebih murah, argumen build, video) dan framework yang didukung: [docs/configuration.md](docs/configuration.md).
 
@@ -118,26 +106,15 @@ Model apa pun yang kompatibel dengan Anthropic berfungsi, dari Claude Haiku hing
 
 ## Lihat setiap layar dalam satu peta
 
-<a href="https://pierridotite.github.io/mobile-agent-testers/"><img src="../../assets/dashboard.png" alt="Peta LocalSend: setiap layar sebagai kartu, dibaca dari kiri ke kanan sejak peluncuran, satu garis berwarna untuk setiap penguji, garis putus-putus di mana hanya robot yang pergi, ringkasan di sebelah kanan" width="100%"></a>
+<img src="../../assets/dashboard.png" alt="Peta LocalSend: setiap layar sebagai kartu, dibaca dari kiri ke kanan sejak peluncuran, satu garis berwarna untuk setiap penguji, garis putus-putus di mana hanya robot yang pergi, ringkasan di sebelah kanan" width="100%">
 
 Setiap layar yang dijangkau penguji, dengan jalur masing-masing dalam warnanya sendiri dan peta panas dari titik ketukan mereka. Pilih perangkat di menu Device untuk melihat layar dalam bentuknya (ponsel atau tablet) dan peta panasnya sendiri. Beri komentar pada sebuah layar, atau ubah apa yang salah di dalamnya menjadi sebuah pemeriksaan.
-
-<p align="center"><a href="https://pierridotite.github.io/mobile-agent-testers/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/demo-try-dark.svg"><img src="../../assets/demo-try-light.svg" alt="Try the live demo in your browser" width="190" height="54"></picture></a></p>
 
 Pada sesi Anda sendiri: `python3 scripts/dashboard.py runs/<id>`. Berjalan di komputer Anda dan hasilnya tidak pernah meninggalkannya ([docs/dashboard.md](../../docs/dashboard.md)).
 
 ## Setiap bug menjadi sebuah tes
 
 Penguji yang menemukan bug telah menempuh jalur yang tidak akan pernah ditulis oleh skrip mana pun. Setiap penguji Android menyimpan jalur itu sebagai trace, dengan setiap ketukan dinamai sesuai elemen di bawah jari. Dengan `-f replay_path=true`, jalur tersebut diputar ulang di ponsel yang sama tepat setelah agen, tanpa model. Sebuah pemeriksaan yang ditambahkan pada peta menjadikan bug tersebut bagian dari tes: replay mengatakan `bug` selama bug itu masih ada, dan `fixed` setelah hilang ([docs/replay.md](../../docs/replay.md)).
-
-Trace-trace ini mengikuti Explore-Compile-Replay (ECR), format terbuka saya yang mengompilasi jalur seorang agen menjadi sebuah flow [Maestro](https://maestro.dev). Baru Android untuk saat ini. ECR punya repositori sendiri dan sebuah paper, yang diukur di LocalSend dengan trace yang direkam para tester ini: tidak ada regresi sisipan yang berakhir hijau, dan perbaikan satu langkah diterima untuk 25 dari 26 trace yang rusak karena teks yang diubah kata-katanya.
-
-<p align="center">
-<a href="https://doi.org/10.5281/zenodo.24565285"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/paper-button-dark.svg"><img src="../../assets/paper-button-light.svg" alt="Read the ECR paper on Zenodo" width="250" height="40"></picture></a>
-<a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/ecr-repo-button-dark.svg"><img src="../../assets/ecr-repo-button-light.svg" alt="Open the ECR repository on GitHub" width="250" height="40"></picture></a>
-<br>
-<sub><a href="https://github.com/pierridotite/explore-compile-replay#paper">Kutip (BibTeX)</a></sub>
-</p>
 
 ## Sesi nyata
 
@@ -156,32 +133,12 @@ Aplikasi open source, tanpa yang ditanam. Pada [LocalSend](https://github.com/lo
 
 34 dari 46 bug LocalSend tidak ada hubungannya dengan ukuran teks atau aksesibilitas: alur yang rusak, kegagalan senyap, terjemahan yang hilang, tata letak tablet. Tangkapan layar, setiap temuan, dan perintah untuk menjalankannya lagi: [docs/examples.md](docs/examples.md).
 
-**Sudah menguji aplikasi Anda sendiri?** [Tambahkan ke daftar ini](https://github.com/pierridotite/mobile-agent-testers/issues/new?template=show-your-app.yml): aplikasinya, ponselnya, apa yang ditemukan agen, dan tautan publik (sesi Anda, atau issue yang Anda buka di repositori aplikasi). Aplikasi dengan bug yang sudah dilaporkan ke pengembangnya ditaruh paling atas. Setelah masuk daftar, pasang [badge-nya](../../docs/share.md#the-badge) di README Anda.
-
 ## Berkontribusi
 
-[Issue siap dikerjakan](https://github.com/pierridotite/mobile-agent-testers/issues/9), beberapa di antaranya [good first issues](https://github.com/pierridotite/mobile-agent-testers/labels/good%20first%20issue): persona baru, CLI agen lain, GitLab CI, terjemahan. Beri komentar pada yang Anda ambil agar tidak ada dua orang yang membangun hal yang sama. [CONTRIBUTING.md](../../CONTRIBUTING.md) menjelaskan di mana setiap hal dimulai dan cara mengujinya secara offline. Sudah menggabungkan pull request, atau menjalankannya pada aplikasi Anda? [Tunjukkan hasil kerja Anda](../../docs/share.md).
-
-## Versi hosting untuk tim (sedang dijajaki)
-
-Workflow di sini tetap gratis, open source, dan lengkap. Saya sedang menjajaki versi hosting untuk tim dengan aplikasi privat: termasuk runner macOS (pada repo privat, GitHub menghitung setiap menit macOS sepuluh kali lipat) dan dashboard web untuk berbagi laporan dengan seluruh tim, termasuk manajer produk.
-
-Apakah ini akan membantu tim Anda? [Jawab tiga pertanyaan](https://github.com/pierridotite/mobile-agent-testers/issues/new?template=teams.yml) atau [hubungi saya di LinkedIn](https://www.linkedin.com/in/pierre-raffalli/). Sudah menjalankannya pada aplikasi Anda? [Beri tahu saya apa yang ditemukannya dan apa yang menghalangi](https://github.com/pierridotite/mobile-agent-testers/issues/new?template=usage-feedback.yml).
-
-## Riwayat bintang
-
-<a href="https://star-history.com/#pierridotite/mobile-agent-testers&Date"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date&theme=dark"><img src="https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date" alt="Star History Chart"></picture></a>
+[CONTRIBUTING.md](../../CONTRIBUTING.md)
 
 ## Kredit
 
 [Claude Code](https://docs.claude.com/en/docs/claude-code) ·
 [AXe](https://github.com/cameroncooke/axe) ·
 [android-emulator-runner](https://github.com/ReactiveCircus/android-emulator-runner)
-
-## Kontributor
-
-Terima kasih kepada semua yang telah berkontribusi. Ingin membantu? [Mulai di sini](../../CONTRIBUTING.md).
-
-<a href="https://github.com/pierridotite/mobile-agent-testers/graphs/contributors"><img src="https://contrib.rocks/image?repo=pierridotite/mobile-agent-testers" alt="Contributors" /></a>
-
-Dibuat oleh Pierre Raffalli · [LinkedIn](https://www.linkedin.com/in/pierre-raffalli/) · [GitHub](https://github.com/pierridotite) · Lisensi MIT

@@ -6,23 +6,14 @@
 
 **20 testues me inteligjencë artificiale punojnë paralelisht në 20 telefona të ndryshëm në mjediset falas të GitHub Actions.**
 
-[![Testet](https://github.com/pierridotite/mobile-agent-testers/actions/workflows/tests.yml/badge.svg)](https://github.com/pierridotite/mobile-agent-testers/actions/workflows/tests.yml)
-[![Yjet](https://img.shields.io/github/stars/pierridotite/mobile-agent-testers?style=flat)](https://github.com/pierridotite/mobile-agent-testers/stargazers)
+[![Testet](https://github.com/youneselhafili/mobile-agent-testers/actions/workflows/tests.yml/badge.svg)](https://github.com/youneselhafili/mobile-agent-testers/actions/workflows/tests.yml)
 [![Licenca MIT](https://img.shields.io/badge/license-MIT-green)](../../LICENSE)
 ![iOS + Android](https://img.shields.io/badge/platforms-iOS%20%2B%20Android-blue)
 ![Shtojca e Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-orange)
-[![Punimi](https://img.shields.io/badge/paper-Explore--Compile--Replay-18181B)](https://doi.org/10.5281/zenodo.24565285)
 
-**[Shembuj](docs/examples.md)** · **[Demonstrimi i panelit](https://pierridotite.github.io/mobile-agent-testers/)** · **[Krahasim](../../docs/compare.md)** · **[Pyetje të shpeshta](docs/faq.md)** · **[Profilet e përdoruesve](../../personas.json)** · **[Si të kontribuoni](../../CONTRIBUTING.md)**
+**[Shembuj](docs/examples.md)** · **[Krahasim](../../docs/compare.md)** · **[Pyetje të shpeshta](docs/faq.md)** · **[Profilet e përdoruesve](../../personas.json)** · **[Si të kontribuoni](../../CONTRIBUTING.md)**
 
 <sub>[English](../../README.md) · [简体中文](../zh-CN/README.md) · [日本語](../ja/README.md) · [Español](../es/README.md) · [Português](../pt-BR/README.md) · [Tiếng Việt](../vi/README.md) · [Türkçe](../tr/README.md) · [Deutsch](../de/README.md) · [हिन्दी](../hi/README.md) · [한국어](../ko/README.md) · [العربية](../ar/README.md) · [Русский](../ru/README.md) · [Bahasa Indonesia](../id/README.md) · [Italiano](../it/README.md) · [Svenska](../sv/README.md) · [Polski](../pl/README.md) · Shqip · [繁體中文](../zh-TW/README.md) · [मराठी](../mr/README.md)</sub>
-
-<sub>Pjesë e familjes së agjentëve testues të bazuar në ECR · **mobile-agent-testers** · [web-agent-testers](https://github.com/pierridotite/web-agent-testers) · [Explore-Compile-Replay](https://github.com/pierridotite/explore-compile-replay) · [Faqja kryesore](https://pierridotite.github.io/explore-compile-replay/)</sub>
-
-<a href="https://www.linkedin.com/in/pierre-raffalli/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/linkedin-follow-dark.svg"><img src="../../assets/linkedin-follow-light.svg" alt="Ndiqni Pierre Raffalli në LinkedIn" width="250" height="40"></picture></a>
-<a href="https://doi.org/10.5281/zenodo.24565285"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/paper-button-dark.svg"><img src="../../assets/paper-button-light.svg" alt="Lexoni punimin për ECR në Zenodo" width="250" height="40"></picture></a><br>
-<a href="https://trendshift.io/repositories/371956?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-371956" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/371956/daily?language=Python" alt="pierridotite%2Fmobile-agent-testers | Trendshift" width="250" height="55"/></a>
-<a href="https://trendshift.io/repositories/371956?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-371956" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/371956/daily" alt="pierridotite%2Fmobile-agent-testers | Trendshift" width="250" height="55"/></a>
 
 </div>
 
@@ -32,14 +23,10 @@
 
 **Kufizimet.** Mbajini testet nga fillimi në fund (E2E) për pagesat, hyrjen në llogari dhe integritetin e të dhënave. Rezultatet e agjentëve mund të ndryshojnë nga një ekzekutim në tjetrin dhe raportet mund të përmbajnë gabime, ndaj mos e kushtëzoni publikimin me këto rezultate. Mjeti nuk garanton mbulimin e testeve dhe nuk mat performancën apo sigurinë e aplikacionit. Kur ndryshon aplikacioni, duhen përditësuar edhe udhëzimet e detyrave dhe gjurmët e ruajtura. [docs/scope.md](../../docs/scope.md)
 
-
-> [!TIP]
-> **Po testoni një faqe interneti?** [web-agent-testers](https://github.com/pierridotite/web-agent-testers) ju lejon të nisni nga Claude Code testues me profile të ndryshme në shfletues kompjuteri dhe telefoni. Çdo rrugëtim kthehet në një test Playwright.
-
 ## Nisja e shpejtë
 
 ```bash
-gh repo create my-testers --public --template pierridotite/mobile-agent-testers --clone
+gh repo clone youneselhafili/mobile-agent-testers my-testers
 cd my-testers && ./setup.sh           # çifti i çelësave, sekretet dhe tokeni i Claude (në Windows përdorni .\setup.ps1)
 gh workflow run agent-testers.yml     # demonstrim me 2 testues Android dhe 2 iOS, ~20 min
 bash scripts/collect.sh <run id>      # deshifron raportet dhe shkruan runs/<id>/SUMMARY.md
@@ -52,7 +39,7 @@ gh workflow run agent-testers.yml -f source_repo=you/app -f app_id=com.you.app \
   -f android_personas=anna,malik -f ios_personas=clara,jonas
 ```
 
-Mund t’ia lini konfigurimin edhe Claude. Ekzekutoni `/plugin marketplace add pierridotite/mobile-agent-testers` dhe pastaj `/plugin install mobile-agent-testers@mobile-agent-testers`.
+Mund t’ia lini konfigurimin edhe Claude. Ekzekutoni `/plugin marketplace add youneselhafili/mobile-agent-testers` dhe pastaj `/plugin install mobile-agent-testers@mobile-agent-testers`.
 
 Te [docs/configuration.md](docs/configuration.md) gjeni të gjithë parametrat (ndërtimet, udhëzimet e detyrave, raportet e gabimeve, modelet më të lira, argumentet e ndërtimit dhe videot) dhe listën e teknologjive të mbështetura.
 
@@ -110,41 +97,15 @@ Mund të përdorni çdo model që përputhet me ndërfaqen e Anthropic, përfshi
 
 ## Shihni të gjitha ekranet në një hartë
 
-<a href="https://pierridotite.github.io/mobile-agent-testers/"><img src="../../assets/dashboard.png" alt="Harta e LocalSend me çdo ekran në një kartë, nga e majta në të djathtë duke filluar nga hapja e aplikacionit. Një vijë me ngjyrë për secilin testues, vija të ndërprera aty ku shkoi vetëm roboti dhe një pamje e përgjithshme në të djathtë." width="100%"></a>
+<img src="../../assets/dashboard.png" alt="Harta e LocalSend me çdo ekran në një kartë, nga e majta në të djathtë duke filluar nga hapja e aplikacionit. Një vijë me ngjyrë për secilin testues, vija të ndërprera aty ku shkoi vetëm roboti dhe një pamje e përgjithshme në të djathtë." width="100%">
 
 Harta paraqet çdo ekran ku arritën testuesit. Secili rrugëtim ka ngjyrën e vet dhe harta termike tregon ku kanë prekur testuesit. Në menynë «Device» zgjidhni një pajisje për të parë ekranet në formatin e saj (telefon ose tablet) dhe hartën termike për atë pajisje. Mund të lini një koment për një ekran ose ta ktheni problemin e zbuluar aty në një kontroll.
-
-<p align="center"><a href="https://pierridotite.github.io/mobile-agent-testers/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/demo-try-dark.svg"><img src="../../assets/demo-try-light.svg" alt="Provoni demonstrimin drejtpërdrejt në shfletuesin tuaj" width="190" height="54"></picture></a></p>
 
 Për rezultatet tuaja, nisni panelin me `python3 scripts/dashboard.py runs/<id>`. Paneli ekzekutohet në kompjuterin tuaj dhe rezultatet mbeten aty ([docs/dashboard.md](../../docs/dashboard.md)).
 
 ## Çdo gabim kthehet në test
 
 Kur një testues zbulon një gabim, shpesh ka ndjekur një rrugëtim që askush nuk do ta kishte shkruar në një skript. Në Android çdo testues e ruan këtë rrugëtim si gjurmë dhe secilës prekje i jep emrin e elementit të prekur. Me `-f replay_path=true`, rrugëtimi përsëritet pa model në të njëjtin telefon sapo agjenti të përfundojë. Duke shtuar një kontroll në hartë, e bëni gabimin pjesë të testit. Sa kohë që gabimi është i pranishëm, përsëritja jep rezultatin `bug`. Pasi të korrigjohet, jep `fixed` ([docs/replay.md](../../docs/replay.md)).
-
-Gjurmët ndjekin Explore-Compile-Replay (ECR), formatin tim të hapur që përpilon rrugëtimin e një agjenti në një skenar [Maestro](https://maestro.dev). Tani për tani funksionon vetëm në Android. ECR ka depon e vet dhe një punim shkencor me matje në LocalSend, ku u përdorën gjurmët që regjistruan këta testues. Testet zbuluan çdo regresion të shkaktuar qëllimisht. Nga 26 gjurmë që nuk funksionuan më pas riformulimit të një teksti, për 25 u pranua një korrigjim me një hap.
-
-<p align="center">
-<a href="https://doi.org/10.5281/zenodo.24565285"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/paper-button-dark.svg"><img src="../../assets/paper-button-light.svg" alt="Lexoni punimin për ECR në Zenodo" width="250" height="40"></picture></a>
-<a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/ecr-repo-button-dark.svg"><img src="../../assets/ecr-repo-button-light.svg" alt="Hapni depon e ECR në GitHub" width="250" height="40"></picture></a>
-</p>
-
-<details>
-<summary>Citoni punimin (BibTeX)</summary>
-
-```bibtex
-@misc{raffalli2026ecr,
-  title     = {Explore, Compile, Replay: Turning Persona-Driven Agent Explorations into Deterministic Tests},
-  author    = {Raffalli, Pierre},
-  year      = {2026},
-  publisher = {Zenodo},
-  doi       = {10.5281/zenodo.24565285},
-  url       = {https://doi.org/10.5281/zenodo.24565285},
-  note      = {Preprint}
-}
-```
-
-</details>
 
 ## Ekzekutime reale
 
@@ -163,32 +124,12 @@ Këto prova u kryen në aplikacione me kod të hapur, pa shtuar gabime qëllimis
 
 Nga 46 gabimet në LocalSend, 34 s’kishin lidhje me madhësinë e tekstit apo aksesueshmërinë. Disa veprime nuk përfundonin, disa dështonin pa paralajmërim, mungonin përkthime dhe kishte probleme me paraqitjen në tabletë. Te [docs/examples.md](docs/examples.md) gjeni pamjet e ekranit, të gjitha gjetjet dhe komandat për t’i përsëritur testet.
 
-**E testuat aplikacionin tuaj?** [Shtojeni në këtë listë](https://github.com/pierridotite/mobile-agent-testers/issues/new?template=show-your-app.yml). Përmendni aplikacionin, telefonat dhe gjetjet e agjentëve. Përfshini një lidhje publike për ekzekutimin ose për çështjen që hapët në depon e aplikacionit. Përparësi kanë aplikacionet për të cilat i është raportuar një gabim projektit origjinal. Pasi aplikacioni të hyjë në listë, vendosni [stemën](../../docs/share.md#the-badge) në README-në tuaj.
-
 ## Si të kontribuoni
 
-[Ka detyra të lira](https://github.com/pierridotite/mobile-agent-testers/issues/9), përfshirë disa [të përshtatshme për fillestarë](https://github.com/pierridotite/mobile-agent-testers/labels/good%20first%20issue). Mund të shtoni profile përdoruesish, të integroni një ndërfaqe tjetër të vijës së komandave për agjentët, të punoni me GitLab CI ose të përktheni dokumentacionin. Lini një koment te detyra që merrni përsipër që të mos bëhet dy herë e njëjta punë. Te [CONTRIBUTING.md](../../CONTRIBUTING.md) gjeni nga t’ia filloni dhe si ta testoni punën tuaj pa lidhje interneti. U pranuan ndryshimet tuaja apo e provuat mjetin në aplikacionin tuaj? [Tregoni çfarë bëtë](../../docs/share.md).
-
-## Version i hostuar për ekipe (në shqyrtim)
-
-Procesi i punës i përshkruar këtu do të mbetet falas, me kod të hapur dhe me të gjitha funksionet. Po shqyrtoj një version të hostuar për ekipe me aplikacione private. Ai do të përfshinte mjedise ekzekutimi me macOS (në një depo private GitHub e llogarit çdo minutë në macOS dhjetëfish) dhe një panel në ueb për të ndarë raportet me gjithë ekipin, përfshirë menaxherët e produktit.
-
-A do t’i shërbente kjo ekipit tuaj? [Jepni përgjigje për tri pyetje](https://github.com/pierridotite/mobile-agent-testers/issues/new?template=teams.yml) ose [më shkruani në LinkedIn](https://www.linkedin.com/in/pierre-raffalli/). E keni provuar tashmë në aplikacionin tuaj? [Më tregoni çfarë zbuloi dhe çfarë vështirësish hasët](https://github.com/pierridotite/mobile-agent-testers/issues/new?template=usage-feedback.yml).
-
-## Ecuria e numrit të yjeve
-
-<a href="https://star-history.com/#pierridotite/mobile-agent-testers&Date"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date&theme=dark"><img src="https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date" alt="Grafiku i ecurisë së numrit të yjeve"></picture></a>
+[CONTRIBUTING.md](../../CONTRIBUTING.md)
 
 ## Mirënjohje
 
 [Claude Code](https://docs.claude.com/en/docs/claude-code) ·
 [AXe](https://github.com/cameroncooke/axe) ·
 [android-emulator-runner](https://github.com/ReactiveCircus/android-emulator-runner)
-
-## Kontribuesit
-
-Faleminderit të gjithë atyre që kanë kontribuar. Dëshironi të ndihmoni? [Filloni këtu](../../CONTRIBUTING.md).
-
-<a href="https://github.com/pierridotite/mobile-agent-testers/graphs/contributors"><img src="https://contrib.rocks/image?repo=pierridotite/mobile-agent-testers" alt="Kontribuesit" /></a>
-
-Krijuar nga Pierre Raffalli · [LinkedIn](https://www.linkedin.com/in/pierre-raffalli/) · [GitHub](https://github.com/pierridotite) · Licenca MIT

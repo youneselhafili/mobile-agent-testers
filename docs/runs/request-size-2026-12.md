@@ -1,6 +1,6 @@
 # What every turn sends before the history
 
-How much of what an agent reads again on every turn is Claude Code's own, measured on 18 December 2026 for [#43](https://github.com/pierridotite/mobile-agent-testers/issues/43). Every request of a run starts with the same block: the system prompt, the tool descriptions and the opening message. The history comes after it: each screenshot, element list and answer so far.
+How much of what an agent reads again on every turn is Claude Code's own, measured on 18 December 2026 for #43. Every request of a run starts with the same block: the system prompt, the tool descriptions and the opening message. The history comes after it: each screenshot, element list and answer so far.
 
 | | |
 |---|---|
@@ -29,7 +29,7 @@ The two cuts took about 9,400 tokens off every turn. Of what is left of Claude C
 
 The ~24,000 tokens a turn of [cost-2026-12.md](cost-2026-12.md) are what each turn read from the prompt cache in the 20 LocalSend explorations of the paper, before both cuts and on an older Claude Code. That Claude Code's fixed block was not measured. If it was about the size of today's (12,300 tokens with the same setup), roughly half of those 24,000 was the fixed block and half the run's history.
 
-Now the fixed block is about 2,900 tokens, and Claude Code's own part about 2,500. With the same history, an average turn would read about 15,000 tokens. Claude Code's own part would then be about one sixth of it, and the history the rest. Trimming the system prompt or the tools further saves little. The larger cut now is the history: old tool results ([#43](https://github.com/pierridotite/mobile-agent-testers/issues/43)) and the screenshots ([#41](https://github.com/pierridotite/mobile-agent-testers/issues/41)).
+Now the fixed block is about 2,900 tokens, and Claude Code's own part about 2,500. With the same history, an average turn would read about 15,000 tokens. Claude Code's own part would then be about one sixth of it, and the history the rest. Trimming the system prompt or the tools further saves little. The larger cut now is the history: old tool results (#43) and the screenshots (#41).
 
 This page measures the fixed block only. No agent ran for it, so the share in a real run is an estimate until a run gives it. To get it for any run, after `bash scripts/collect.sh <run id>`:
 

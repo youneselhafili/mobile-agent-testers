@@ -10,7 +10,7 @@
 | Distinct bugs | 46, grouped by hand, plus 2 groups of test artefacts set aside |
 | Start to last report | 69 min, builds included (the Free plan runs 5 macOS jobs at a time) |
 | Model usage | $4.62 for the 20 agents |
-| Run | [44297752124](https://github.com/pierridotite/mobile-agent-testers/actions/runs/44297752124) (logs are public, reports are encrypted) |
+| Run | 44297752124 (logs are public, reports are encrypted) |
 | Raw data | [data/localsend-20.json](data/localsend-20.json): every report with its device, agent time and model usage |
 
 <picture>
@@ -113,4 +113,4 @@ Grouped by hand from the 103 reports, most phones first. "Checked" means the scr
 
 ## If you maintain LocalSend
 
-If a finding is wrong, or the setup was unfair to the app, [open an issue](https://github.com/pierridotite/mobile-agent-testers/issues/new?title=LocalSend%20run:%20) and it gets fixed and run again.
+If a finding is wrong, or the setup was unfair to the app, [open an issue](https://github.com/youneselhafili/mobile-agent-testers/issues/new?title=LocalSend%20run:%20) and it gets fixed and run again.

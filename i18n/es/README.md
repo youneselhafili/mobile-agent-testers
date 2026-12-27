@@ -6,23 +6,14 @@
 
 **20 testers con IA en 20 teléfonos distintos, en paralelo, en los runners gratuitos de GitHub.**
 
-[![Tests](https://github.com/pierridotite/mobile-agent-testers/actions/workflows/tests.yml/badge.svg)](https://github.com/pierridotite/mobile-agent-testers/actions/workflows/tests.yml)
-[![Stars](https://img.shields.io/github/stars/pierridotite/mobile-agent-testers?style=flat)](https://github.com/pierridotite/mobile-agent-testers/stargazers)
+[![Tests](https://github.com/youneselhafili/mobile-agent-testers/actions/workflows/tests.yml/badge.svg)](https://github.com/youneselhafili/mobile-agent-testers/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](../../LICENSE)
 ![iOS + Android](https://img.shields.io/badge/platforms-iOS%20%2B%20Android-blue)
 ![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-orange)
-[![Paper](https://img.shields.io/badge/paper-Explore--Compile--Replay-18181B)](https://doi.org/10.5281/zenodo.24565285)
 
-**[Ejemplos](docs/examples.md)** · **[Demo del dashboard](https://pierridotite.github.io/mobile-agent-testers/)** · **[Comparativa](../../docs/compare.md)** · **[Preguntas frecuentes](docs/faq.md)** · **[Personas](../../personas.json)** · **[Contribuir](../../CONTRIBUTING.md)**
+**[Ejemplos](docs/examples.md)** · **[Comparativa](../../docs/compare.md)** · **[Preguntas frecuentes](docs/faq.md)** · **[Personas](../../personas.json)** · **[Contribuir](../../CONTRIBUTING.md)**
 
 <sub>[English](../../README.md) · [简体中文](../zh-CN/README.md) · [日本語](../ja/README.md) · Español · [Português](../pt-BR/README.md) · [Tiếng Việt](../vi/README.md) · [Türkçe](../tr/README.md) · [Deutsch](../de/README.md) · [हिन्दी](../hi/README.md) · [한국어](../ko/README.md) · [العربية](../ar/README.md) · [Русский](../ru/README.md) · [Bahasa Indonesia](../id/README.md) · [Italiano](../it/README.md) · [Svenska](../sv/README.md) · [Polski](../pl/README.md) · [Shqip](../sq/README.md) · [繁體中文](../zh-TW/README.md) · [मराठी](../mr/README.md)</sub>
-
-<sub>Parte de los agent testers basados en ECR: **mobile-agent-testers** · [web-agent-testers](https://github.com/pierridotite/web-agent-testers) · [Explore-Compile-Replay](https://github.com/pierridotite/explore-compile-replay) · [página de inicio](https://pierridotite.github.io/explore-compile-replay/)</sub>
-
-<a href="https://www.linkedin.com/in/pierre-raffalli/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/linkedin-follow-dark.svg"><img src="../../assets/linkedin-follow-light.svg" alt="Follow Pierre Raffalli on LinkedIn" width="250" height="40"></picture></a>
-<a href="https://doi.org/10.5281/zenodo.24565285"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/paper-button-dark.svg"><img src="../../assets/paper-button-light.svg" alt="Read the ECR paper on Zenodo" width="250" height="40"></picture></a><br>
-<a href="https://trendshift.io/repositories/371956?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-371956" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/371956/daily?language=Python" alt="pierridotite%2Fmobile-agent-testers | Trendshift" width="250" height="55"/></a>
-<a href="https://trendshift.io/repositories/371956?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-371956" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/371956/daily" alt="pierridotite%2Fmobile-agent-testers | Trendshift" width="250" height="55"/></a>
 
 <sub>Traducción del README en inglés: puede ir con retraso, la referencia es [README.md](../../README.md).</sub>
 
@@ -39,13 +30,10 @@ Multiplatform, Capacitor y .NET MAUI.
 
 **Lo que no es.** No sustituye las pruebas E2E de pagos, inicio de sesión o integridad de datos: las ejecuciones de agentes no son deterministas y un hallazgo puede ser falso, así que mantenlas sin bloquear. No garantiza cobertura, no prueba el rendimiento ni la seguridad de tu app y no está libre de mantenimiento: los briefs y las trazas guardadas siguen a tu app. [docs/scope.md](../../docs/scope.md)
 
-> [!TIP]
-> **¿Pruebas un sitio web?** [web-agent-testers](https://github.com/pierridotite/web-agent-testers) lanza testers que interpretan personas en navegadores de escritorio y de teléfono desde Claude Code, y convierte cada recorrido en un test de Playwright.
-
 ## Inicio rápido
 
 ```bash
-gh repo create my-testers --public --template pierridotite/mobile-agent-testers --clone
+gh repo clone youneselhafili/mobile-agent-testers my-testers
 cd my-testers && ./setup.sh           # par de claves + secrets + token de Claude (Windows: .\setup.ps1)
 gh workflow run agent-testers.yml     # demo: 2 testers Android + 2 iOS, ~20 min
 bash scripts/collect.sh <run id>      # descifra los informes y agrupa duplicados: runs/<id>/SUMMARY.md
@@ -61,7 +49,7 @@ gh workflow run agent-testers.yml -f source_repo=you/app -f app_id=com.you.app \
 O deja que Claude lo configure para tu app:
 
 ```
-/plugin marketplace add pierridotite/mobile-agent-testers
+/plugin marketplace add youneselhafili/mobile-agent-testers
 /plugin install mobile-agent-testers@mobile-agent-testers
 ```
 
@@ -123,26 +111,15 @@ Maestro o Appium ejecutan las pruebas que tú escribes. Estos agentes buscan lo 
 
 ## Ver todas las pantallas en un mapa
 
-<a href="https://pierridotite.github.io/mobile-agent-testers/"><img src="../../assets/dashboard.png" alt="El dashboard: todas las pantallas de la app en un mapa, un carril de color por tester en cada flecha, un mapa de calor en cada pantalla y la pantalla seleccionada a la derecha" width="100%"></a>
+<img src="../../assets/dashboard.png" alt="El dashboard: todas las pantallas de la app en un mapa, un carril de color por tester en cada flecha, un mapa de calor en cada pantalla y la pantalla seleccionada a la derecha" width="100%">
 
 Todas las pantallas a las que llegaron los testers, con el recorrido de cada uno en su propio color y un mapa de calor de dónde tocaron. Elige un dispositivo en el menú Device para ver las pantallas con su forma (teléfono o tableta) y su propio mapa de calor. Comenta una pantalla o convierte lo que falla en ella en una comprobación.
-
-<p align="center"><a href="https://pierridotite.github.io/mobile-agent-testers/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/demo-try-dark.svg"><img src="../../assets/demo-try-light.svg" alt="Prueba la demo en tu navegador" width="190" height="54"></picture></a></p>
 
 En tu propia ejecución: `python3 scripts/dashboard.py runs/<id>`. Funciona en tu máquina y los resultados nunca salen de ella ([docs/dashboard.md](../../docs/dashboard.md)).
 
 ## Cada bug se convierte en un test
 
 Un tester que encuentra un bug siguió un recorrido que ningún script habría escrito. Cada tester de Android guarda ese recorrido como una traza, con cada toque nombrado según el elemento que estaba bajo el dedo. Con `-f replay_path=true`, el recorrido se reproduce en el mismo teléfono justo después del agente, sin modelo. Una comprobación añadida en el mapa hace que el bug forme parte del test: la reproducción dice `bug` mientras sigue ahí y `fixed` cuando desaparece ([docs/replay.md](../../docs/replay.md)).
-
-Las trazas siguen Explore-Compile-Replay (ECR), mi formato abierto que compila el recorrido de un agente en un flujo de [Maestro](https://maestro.dev). Solo Android por ahora. ECR tiene su propio repositorio y un artículo, medido en LocalSend con trazas grabadas por estos testers: ninguna regresión inyectada terminó en verde, y se aceptó una reparación de un solo paso para 25 de las 26 trazas rotas por un texto reformulado.
-
-<p align="center">
-<a href="https://doi.org/10.5281/zenodo.24565285"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/paper-button-dark.svg"><img src="../../assets/paper-button-light.svg" alt="Read the ECR paper on Zenodo" width="250" height="40"></picture></a>
-<a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/ecr-repo-button-dark.svg"><img src="../../assets/ecr-repo-button-light.svg" alt="Open the ECR repository on GitHub" width="250" height="40"></picture></a>
-<br>
-<sub><a href="https://github.com/pierridotite/explore-compile-replay#paper">Citarlo (BibTeX)</a></sub>
-</p>
 
 ## Ejecuciones reales
 
@@ -161,32 +138,12 @@ Ejecuciones reales en apps de código abierto, sin nada plantado. En [LocalSend]
 
 En LocalSend, 34 de los 46 errores no tenían nada que ver con el tamaño del texto ni con la accesibilidad: flujos rotos, fallos silenciosos, traducciones que faltan, diseños de tableta. Capturas, cada hallazgo y los comandos para volver a ejecutarlos: [docs/examples.es.md](docs/examples.md).
 
-**¿Probaste tu propia app?** [Añádela a esta lista](https://github.com/pierridotite/mobile-agent-testers/issues/new?template=show-your-app.yml): la app, los teléfonos, lo que encontraron los agentes y un enlace público (tu ejecución, o la issue que abriste en el repositorio de la app). Las apps con un bug reportado a sus autores van primero. Una vez en la lista, pon [la insignia](../../docs/share.md#the-badge) en tu README.
-
 ## Contribuir
 
-[Hay issues listas para tomar](https://github.com/pierridotite/mobile-agent-testers/issues/9), algunas de ellas [good first issues](https://github.com/pierridotite/mobile-agent-testers/labels/good%20first%20issue): nuevas personas, otro CLI de agente, GitLab CI, traducciones. Comenta en la que tomes para que dos personas no hagan lo mismo. [CONTRIBUTING.md](../../CONTRIBUTING.md) dice por dónde empieza cada una y cómo probarla sin conexión. ¿Te fusionaron un pull request o lo probaste en tu app? [Muestra tu trabajo](../../docs/share.md).
-
-## Versión alojada para equipos (en estudio)
-
-El flujo de este repo sigue siendo gratis, de código abierto y completo. Estoy estudiando una versión alojada para equipos con apps privadas: runners de macOS incluidos (en un repo privado, GitHub cuenta cada minuto de macOS diez veces) y un panel web para compartir los informes con todo el equipo, product managers incluidos.
-
-¿Le serviría a tu equipo? [Responde tres preguntas](https://github.com/pierridotite/mobile-agent-testers/issues/new?template=teams.yml) o [escríbeme por LinkedIn](https://www.linkedin.com/in/pierre-raffalli/). ¿Ya lo probaste con tu app? [Cuéntame qué encontró y qué te frenó](https://github.com/pierridotite/mobile-agent-testers/issues/new?template=usage-feedback.yml).
-
-## Historial de estrellas
-
-<a href="https://star-history.com/#pierridotite/mobile-agent-testers&Date"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date&theme=dark"><img src="https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date" alt="Star History Chart"></picture></a>
+[CONTRIBUTING.md](../../CONTRIBUTING.md)
 
 ## Créditos
 
 [Claude Code](https://docs.claude.com/en/docs/claude-code) ·
 [AXe](https://github.com/cameroncooke/axe) ·
 [android-emulator-runner](https://github.com/ReactiveCircus/android-emulator-runner)
-
-## Colaboradores
-
-Gracias a todas las personas que han contribuido. ¿Quieres ayudar? [Empieza aquí](../../CONTRIBUTING.md).
-
-<a href="https://github.com/pierridotite/mobile-agent-testers/graphs/contributors"><img src="https://contrib.rocks/image?repo=pierridotite/mobile-agent-testers" alt="Contributors" /></a>
-
-Hecho por Pierre Raffalli · [LinkedIn](https://www.linkedin.com/in/pierre-raffalli/) · [GitHub](https://github.com/pierridotite) · licencia MIT

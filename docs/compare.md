@@ -41,4 +41,4 @@ People tell you whether the app is worth it, and agents can't. But a beta takes 
 - Two runs never explore the same way, so expect the same kinds of bugs, not the same list.
 - Each agent explores for a few minutes, not hours. They cover the main paths and the settings, not every corner of a big app. Give them a goal in a [brief](../briefs/ankidroid.md) to aim them at a feature.
 
-Something here is wrong or unfair to one of these tools? [Open an issue](https://github.com/pierridotite/mobile-agent-testers/issues/new?title=Compare%20page:%20) and it gets fixed.
+Something here is wrong or unfair to one of these tools? [Open an issue](https://github.com/youneselhafili/mobile-agent-testers/issues/new?title=Compare%20page:%20) and it gets fixed.

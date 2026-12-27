@@ -12,7 +12,7 @@ Run it on the folders that scripts/collect.sh wrote (runs/<run id>), for instanc
 maker run (briefs/map.md) with a persona run.
 
 Every path is a trace.json in the Explore-Compile-Replay format
-(https://github.com/pierridotite/explore-compile-replay), which compiles it to a Maestro
+(ECR), which compiles it to a Maestro
 flow that replays with no model. The dashboard changes only the checks of a trace, never its
 steps, and keeps the explored trace as trace.explored.json the first time. With --ecr <clone>,
 a save is refused unless `ecr validate` accepts the trace (Node 22.18+).

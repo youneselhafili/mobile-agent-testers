@@ -151,7 +151,7 @@ Two changes cut that bill with no change to what the agent sees or does. [script
 - **The 5-minute cache.** These runs wrote the 1-hour cache, which costs twice the input price to write, against 1.25 times for the 5-minute one. An agent's turns come seconds apart, so the short one is enough: `FORCE_PROMPT_CACHING_5M=1`. On the runs above, that is about 18% less.
 - **Only the tools the agents use.** Each request carried the description of every built-in tool of Claude Code, though the agents may only use `Bash`, `Read`, `Write` and `Edit`. The agents now get these four only (`--tools`), so every turn reads fewer tokens.
 
-Measured on 2 December 2026, same LocalSend APK and the same 10 Android personas (runs [46881439882](https://github.com/pierridotite/mobile-agent-testers/actions/runs/46881439882) and [46881426425](https://github.com/pierridotite/mobile-agent-testers/actions/runs/46881426425), costs as the public log rounds them):
+Measured on 2 December 2026, same LocalSend APK and the same 10 Android personas (runs 46881439882 and 46881426425, costs as the public log rounds them):
 
 | | Turns per agent | Cost per agent | Cost per turn |
 |---|---|---|---|

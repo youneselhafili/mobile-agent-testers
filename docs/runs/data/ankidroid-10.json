@@ -2,7 +2,7 @@
  "app": "AnkiDroid 2.25.3 (release APK)",
  "app_repo": "ankidroid/Anki-Android",
  "date": "2026-11-18",
- "run": "https://github.com/pierridotite/mobile-agent-testers/actions/runs/44327125792",
+ "run": "https://github.com/youneselhafili/mobile-agent-testers/actions/runs/44327125792",
  "wall_clock_minutes": 9,
  "grouping": "by Claude (scripts/summarize.py)",
  "agents": 10,

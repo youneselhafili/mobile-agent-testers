@@ -8,7 +8,7 @@
 
 **Younes Elhafili's AI testers**
 
-Built on [mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers) by Pierre Raffalli, under the [MIT](LICENSE) license.
+Improved and developed further by Younes Elhafili.
 
 [<img src="assets/testers-20-en.gif" alt="20 phones test the same app, and each tester writes down the mistakes it finds" width="800">](assets/testers-20-en.mp4)
 
@@ -80,8 +80,8 @@ gh workflow run agent-testers.yml -f app=myapp
 - AnyLens is tested together with its PC app, because most of its screens stay closed without it.
 - Testers can also handle apps that draw their own screen.
 
-The full documentation is in [docs](docs/configuration.md) and in the [original project](https://github.com/pierridotite/mobile-agent-testers).
+The full documentation is in [docs](docs/configuration.md).
 
 ## License
 
-[MIT](LICENSE). Original project: Copyright (c) 2026 Pierre Raffalli. Changes: Copyright (c) 2026 Younes Elhafili.
+MIT. The copyright lines are in [LICENSE](LICENSE).

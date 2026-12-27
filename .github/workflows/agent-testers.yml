@@ -117,10 +117,9 @@ jobs:
           # The template ships its own public key, so a run before ./setup.sh would encrypt the
           # results to a key the user does not hold the private half of, while PRIVACY.md promises
           # the opposite. Fail closed on the shipped key instead of only checking non-emptiness.
-          # The original repo keeps that key: its maintainer holds the private half.
           TEMPLATE_KEY=3852fd09efc2d4fca26e8154e0595b241b82b850ddcc78bbee2961b03fb3a551
           KEY=$(sha256sum results_public.pem | cut -d' ' -f1)
-          [ "$KEY" != "$TEMPLATE_KEY" ] || [ "$GITHUB_REPOSITORY" = pierridotite/mobile-agent-testers ] || { echo "::error::results_public.pem is still the template's key: run ./setup.sh, which creates your key and commits it"; exit 1; }
+          [ "$KEY" != "$TEMPLATE_KEY" ] || { echo "::error::results_public.pem is still the template's key: run ./setup.sh, which creates your key and commits it"; exit 1; }
       # Before any build: a typing error in FAIL_ON or fixtures/ must not cost a run
       - name: Check FAIL_ON and fixtures/
         env:

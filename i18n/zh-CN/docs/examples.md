@@ -67,4 +67,4 @@ gh workflow run agent-testers.yml -f app_dir=. -f app_id=com.ichi2.anki -f brief
 
 在 [flutter/packages 的示例应用](https://github.com/flutter/packages/tree/main/packages/animations/example)中，Pixel 7 上的一个智能体和法语 iPhone SE 上的另一个智能体各自报告了同一个拼写错误“Streamling your courses”（[第 110 行](https://github.com/flutter/packages/blob/main/packages/animations/example/lib/shared_axis_transition.dart#L110)），Android 上的那个还注意到应用不支持深色模式。用时 19 分钟，模型用量 0.47 美元。
 
-在你的应用上跑过了？[分享它的发现](https://github.com/pierridotite/mobile-agent-testers/issues/new?title=Finding:%20)，它会被加入[运行记录](../../../docs/runs/)。如果你维护其中某个应用，并认为某个发现有误，请提 issue，我们会修正并重新运行。
+在你的应用上跑过了？[分享它的发现](https://github.com/youneselhafili/mobile-agent-testers/issues/new?title=Finding:%20)，它会被加入[运行记录](../../../docs/runs/)。如果你维护其中某个应用，并认为某个发现有误，请提 issue，我们会修正并重新运行。

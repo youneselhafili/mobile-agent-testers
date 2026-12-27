@@ -24,8 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "docs" / "runs" / "data" / "reliability.json"
 DOC = ROOT / "docs" / "reliability.md"
-REPO = "pierridotite/mobile-agent-testers"
-RUN_URL = "https://github.com/" + REPO + "/actions/runs/"
+REPO = "youneselhafili/mobile-agent-testers"
 START, END = "<!-- reliability:start -->", "<!-- reliability:end -->"
 
 STAMP = re.compile(r"^\d{4}-\d\d-\d\dT[\d:.]+Z ")
@@ -173,7 +172,7 @@ def runs_of(data, ids):
 
 
 def link(rid):
-    return f"[{rid}]({RUN_URL}{rid})"
+    return str(rid)
 
 
 def money(x):

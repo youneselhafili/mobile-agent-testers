@@ -67,4 +67,4 @@ gh workflow run agent-testers.yml -f app_dir=. -f app_id=com.ichi2.anki -f brief
 
 Nell'[app di esempio di flutter/packages](https://github.com/flutter/packages/tree/main/packages/animations/example), un agente su un Pixel 7 e un altro su un iPhone SE in francese hanno segnalato ciascuno lo stesso refuso, "Streamling your courses" ([riga 110](https://github.com/flutter/packages/blob/main/packages/animations/example/lib/shared_axis_transition.dart#L110)), e quello Android ha notato che l'app ignora la modalità scura. 19 minuti, 0,47 $ di uso del modello.
 
-L'hai eseguita sulla tua app? [Condividi cosa ha trovato](https://github.com/pierridotite/mobile-agent-testers/issues/new?title=Finding:%20) e finirà in [le run](../../../docs/runs/). Se mantieni una di queste app e pensi che una scoperta sia sbagliata, apri un issue e verrà corretta e rieseguita.
+L'hai eseguita sulla tua app? [Condividi cosa ha trovato](https://github.com/youneselhafili/mobile-agent-testers/issues/new?title=Finding:%20) e finirà in [le run](../../../docs/runs/). Se mantieni una di queste app e pensi che una scoperta sia sbagliata, apri un issue e verrà corretta e rieseguita.

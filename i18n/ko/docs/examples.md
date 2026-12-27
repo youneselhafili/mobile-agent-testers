@@ -67,4 +67,4 @@ gh workflow run agent-testers.yml -f app_dir=. -f app_id=com.ichi2.anki -f brief
 
 [flutter/packages의 예제 앱](https://github.com/flutter/packages/tree/main/packages/animations/example)에서 Pixel 7의 에이전트와 프랑스어 iPhone SE의 에이전트가 각각 같은 오타 "Streamling your courses"([110번째 줄](https://github.com/flutter/packages/blob/main/packages/animations/example/lib/shared_axis_transition.dart#L110))를 보고했고, Android 쪽 에이전트는 앱이 다크 모드를 무시한다는 것도 알아챘습니다. 19분, 모델 사용량 $0.47.
 
-자신의 앱에서 실행해 보셨나요? [발견한 내용을 공유해 주세요](https://github.com/pierridotite/mobile-agent-testers/issues/new?title=Finding:%20) 그러면 [실행 기록](../../../docs/runs/)에 추가됩니다. 이 앱 중 하나를 유지 관리하고 있고 발견 사항이 잘못되었다고 생각되면 이슈를 열어 주세요. 수정한 뒤 다시 실행하겠습니다.
+자신의 앱에서 실행해 보셨나요? [발견한 내용을 공유해 주세요](https://github.com/youneselhafili/mobile-agent-testers/issues/new?title=Finding:%20) 그러면 [실행 기록](../../../docs/runs/)에 추가됩니다. 이 앱 중 하나를 유지 관리하고 있고 발견 사항이 잘못되었다고 생각되면 이슈를 열어 주세요. 수정한 뒤 다시 실행하겠습니다.

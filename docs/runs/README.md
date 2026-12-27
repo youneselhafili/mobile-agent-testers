@@ -9,8 +9,8 @@ Every number in the README and in the [applied examples](../examples.md) comes f
 | [What a run costs](cost-2026-12.md) | LocalSend v1.19.0, same APK | 10 Android, Sonnet then Haiku | | cost only: reports not compared yet | | $1.42 + $0.27 |
 | [What every turn sends](request-size-2026-12.md) | none: one recorded request, no model called | | | Claude Code's own part of every turn: ~2,500 tokens, ~12,200 before the two cuts | | $0 |
 | [Scored on known bugs](demo-score.md) | [demo-app](../../demo-app), 11 planted bugs | 8 Android and 4 iOS agents in 3 runs | | 8, 10 and 10 of the 11 | | $1.86 |
-| [Flutter animations sample](https://github.com/pierridotite/mobile-agent-testers/actions/runs/43994247513) | [flutter/packages](https://github.com/flutter/packages/tree/main/packages/animations/example) example app | 1 Android + 1 iOS | | both found the same typo | 19 min | $0.47 |
-| [Demo app](https://github.com/pierridotite/mobile-agent-testers/actions/runs/43949929362) | [demo-app](../../demo-app), 11 planted bugs | 2 Android + 2 iOS | | 9 of the 11 | 21 min | $0.87 |
+| Flutter animations sample | [flutter/packages](https://github.com/flutter/packages/tree/main/packages/animations/example) example app | 1 Android + 1 iOS | | both found the same typo | 19 min | $0.47 |
+| Demo app | [demo-app](../../demo-app), 11 planted bugs | 2 Android + 2 iOS | | 9 of the 11 | 21 min | $0.87 |
 
 The same runs repeated, side by side, failures included: [the reliability ledger](../reliability.md).
 
@@ -20,7 +20,7 @@ Raw data, one JSON file per run, is in [data/](data): device, agent time, number
 
 ## Add yours
 
-Ran it on an open-source app? [Open an issue](https://github.com/pierridotite/mobile-agent-testers/issues/new?title=Run:%20) with the app, the personas and what the agents found, and it can get its page here. `bash scripts/collect.sh <run id>` gives you the summary to paste.
+Ran it on an open-source app? [Open an issue](https://github.com/youneselhafili/mobile-agent-testers/issues/new?title=Run:%20) with the app, the personas and what the agents found, and it can get its page here. `bash scripts/collect.sh <run id>` gives you the summary to paste.
 
 ## Maintainers
 

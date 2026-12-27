@@ -7,7 +7,7 @@ Usage: python3 scripts/ecr_trace.py <results dir of one persona> --persona ID --
 Reads the notes taken during the run (scripts/android/shim/adb, screen.py, type.py)
 and the screen trees screen.py saved, and writes in the results dir:
 - trace.json: the path, in the Explore-Compile-Replay format
-  (https://github.com/pierridotite/explore-compile-replay). A tap is stored with the
+  (ECR). A tap is stored with the
   name of the element that was under it, not with its coordinates, so the path
   still replays when the layout moves.
   Each step also says what was seen (`evidence`: the screenshot before the action,

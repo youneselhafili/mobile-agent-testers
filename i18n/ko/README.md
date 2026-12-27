@@ -6,23 +6,14 @@
 
 **20명의 AI 테스터가 GitHub의 무료 러너에서 20대의 서로 다른 휴대폰으로 동시에 테스트합니다.**
 
-[![Tests](https://github.com/pierridotite/mobile-agent-testers/actions/workflows/tests.yml/badge.svg)](https://github.com/pierridotite/mobile-agent-testers/actions/workflows/tests.yml)
-[![Stars](https://img.shields.io/github/stars/pierridotite/mobile-agent-testers?style=flat)](https://github.com/pierridotite/mobile-agent-testers/stargazers)
+[![Tests](https://github.com/youneselhafili/mobile-agent-testers/actions/workflows/tests.yml/badge.svg)](https://github.com/youneselhafili/mobile-agent-testers/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](../../LICENSE)
 ![iOS + Android](https://img.shields.io/badge/platforms-iOS%20%2B%20Android-blue)
 ![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-orange)
-[![Paper](https://img.shields.io/badge/paper-Explore--Compile--Replay-18181B)](https://doi.org/10.5281/zenodo.24565285)
 
-**[예시](../../docs/examples.md)** · **[대시보드 데모](https://pierridotite.github.io/mobile-agent-testers/)** · **[비교](../../docs/compare.md)** · **[FAQ](../../docs/faq.md)** · **[페르소나](../../personas.json)** · **[기여하기](../../CONTRIBUTING.md)**
+**[예시](../../docs/examples.md)** · **[비교](../../docs/compare.md)** · **[FAQ](../../docs/faq.md)** · **[페르소나](../../personas.json)** · **[기여하기](../../CONTRIBUTING.md)**
 
 <sub>[English](../../README.md) · [简体中文](../zh-CN/README.md) · [日本語](../ja/README.md) · [Español](../es/README.md) · [Português](../pt-BR/README.md) · [Tiếng Việt](../vi/README.md) · [Türkçe](../tr/README.md) · [Deutsch](../de/README.md) · [हिन्दी](../hi/README.md) · 한국어 · [العربية](../ar/README.md) · [Русский](../ru/README.md) · [Bahasa Indonesia](../id/README.md) · [Italiano](../it/README.md) · [Svenska](../sv/README.md) · [Polski](../pl/README.md) · [Shqip](../sq/README.md) · [繁體中文](../zh-TW/README.md) · [मराठी](../mr/README.md)</sub>
-
-<sub>ECR 기반 에이전트 테스터 제품군: **mobile-agent-testers** · [web-agent-testers](https://github.com/pierridotite/web-agent-testers) · [Explore-Compile-Replay](https://github.com/pierridotite/explore-compile-replay) · [홈페이지](https://pierridotite.github.io/explore-compile-replay/)</sub>
-
-<a href="https://www.linkedin.com/in/pierre-raffalli/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/linkedin-follow-dark.svg"><img src="../../assets/linkedin-follow-light.svg" alt="LinkedIn에서 Pierre Raffalli 팔로우" width="250" height="40"></picture></a>
-<a href="https://doi.org/10.5281/zenodo.24565285"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/paper-button-dark.svg"><img src="../../assets/paper-button-light.svg" alt="Read the ECR paper on Zenodo" width="250" height="40"></picture></a><br>
-<a href="https://trendshift.io/repositories/371956?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-371956" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/371956/daily?language=Python" alt="pierridotite%2Fmobile-agent-testers | Trendshift" width="250" height="55"/></a>
-<a href="https://trendshift.io/repositories/371956?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-371956" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/371956/daily" alt="pierridotite%2Fmobile-agent-testers | Trendshift" width="250" height="55"/></a>
 
 </div>
 
@@ -36,13 +27,10 @@ Multiplatform, Capacitor, .NET MAUI를 지원합니다.
 
 **이것이 아닌 것.** 결제, 로그인, 데이터 무결성을 위한 E2E 테스트를 대신하지 않습니다. 에이전트 실행은 결정적이지 않고 발견 사항이 틀릴 수 있으니 파이프라인을 막지 않는 방식으로 쓰세요. 커버리지를 보장하지 않고, 앱의 성능이나 보안을 테스트하지 않으며, 유지보수가 필요 없는 것도 아닙니다. 브리프와 저장한 트레이스는 앱에 맞춰 고쳐야 합니다. [docs/scope.md](../../docs/scope.md)
 
-> [!TIP]
-> **웹사이트를 테스트하나요?** [web-agent-testers](https://github.com/pierridotite/web-agent-testers)는 Claude Code에서 페르소나를 연기하는 테스터를 데스크톱과 휴대폰 브라우저로 실행하고, 각 경로를 Playwright 테스트로 바꿉니다.
-
 ## 빠른 시작
 
 ```bash
-gh repo create my-testers --public --template pierridotite/mobile-agent-testers --clone
+gh repo clone youneselhafili/mobile-agent-testers my-testers
 cd my-testers && ./setup.sh           # 키 쌍 + 시크릿 + Claude 토큰 (Windows: .\setup.ps1)
 gh workflow run agent-testers.yml     # 데모: Android 2대 + iOS 2대 테스터, 약 20분
 bash scripts/collect.sh <run id>      # 보고서 복호화, runs/<id>/SUMMARY.md 작성
@@ -55,7 +43,7 @@ gh workflow run agent-testers.yml -f source_repo=you/app -f app_id=com.you.app \
   -f android_personas=anna,malik -f ios_personas=clara,jonas
 ```
 
-또는 Claude가 설정하도록 할 수 있습니다: `/plugin marketplace add pierridotite/mobile-agent-testers`, 그다음 `/plugin install mobile-agent-testers@mobile-agent-testers`.
+또는 Claude가 설정하도록 할 수 있습니다: `/plugin marketplace add youneselhafili/mobile-agent-testers`, 그다음 `/plugin install mobile-agent-testers@mobile-agent-testers`.
 
 모든 입력(빌드, 브리프, 버그 보고서, 더 저렴한 모델, 빌드 인수, 영상)과 지원 프레임워크: [docs/configuration.md](../../docs/configuration.md).
 
@@ -113,26 +101,15 @@ Claude Haiku부터 OpenRouter, DeepSeek, Kimi, GLM, MiniMax, Qwen까지 Anthropi
 
 ## 모든 화면을 하나의 지도에서 보기
 
-<a href="https://pierridotite.github.io/mobile-agent-testers/"><img src="../../assets/dashboard.png" alt="LocalSend 지도: 모든 화면이 카드로 표시되고, 실행부터 왼쪽에서 오른쪽으로 읽으며, 테스터마다 색상 선, 로봇만 간 곳은 점선, 오른쪽에 개요" width="100%"></a>
+<img src="../../assets/dashboard.png" alt="LocalSend 지도: 모든 화면이 카드로 표시되고, 실행부터 왼쪽에서 오른쪽으로 읽으며, 테스터마다 색상 선, 로봇만 간 곳은 점선, 오른쪽에 개요" width="100%">
 
 테스터가 도달한 모든 화면이 각자의 색상으로 표시된 경로와 탭한 위치의 히트맵과 함께 있습니다. Device 메뉴에서 기기를 선택하면 해당 기기 모양(휴대폰 또는 태블릿)과 자체 히트맵으로 화면을 볼 수 있습니다. 화면에 댓글을 달거나, 화면에서 잘못된 부분을 체크로 바꿀 수 있습니다.
-
-<p align="center"><a href="https://pierridotite.github.io/mobile-agent-testers/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/demo-try-dark.svg"><img src="../../assets/demo-try-light.svg" alt="브라우저에서 라이브 데모 사용해 보기" width="190" height="54"></picture></a></p>
 
 자신의 실행 결과: `python3 scripts/dashboard.py runs/<id>`. 내 컴퓨터에서 실행되며 결과는 컴퓨터를 떠나지 않습니다([docs/dashboard.md](../../docs/dashboard.md)).
 
 ## 모든 버그가 테스트가 됩니다
 
 버그를 발견한 테스터는 어떤 스크립트도 작성하지 않았을 경로를 지나갔습니다. 각 Android 테스터는 그 경로를 트레이스로 저장하며, 각 탭은 손가락 아래 요소의 이름을 따서 명명됩니다. `-f replay_path=true`를 사용하면 에이전트 직후 같은 휴대폰에서 모델 없이 경로가 재생됩니다. 지도에 추가한 체크는 버그를 테스트의 일부로 만듭니다: 버그가 있는 동안 재생은 `bug`를, 사라지면 `fixed`를 표시합니다([docs/replay.md](../../docs/replay.md)).
-
-트레이스는 에이전트의 경로를 [Maestro](https://maestro.dev) 플로로 컴파일하는 제 오픈 형식인 Explore-Compile-Replay(ECR)를 따릅니다. 현재 Android만 지원합니다. ECR에는 별도의 저장소와 논문이 있으며, 논문은 이 테스터들이 LocalSend에서 기록한 트레이스로 측정했습니다. 주입한 회귀 중 초록색으로 끝난 것은 없었고, 문구가 바뀌어 깨진 26개 트레이스 중 25개에서 한 단계 수리가 승인되었습니다.
-
-<p align="center">
-<a href="https://doi.org/10.5281/zenodo.24565285"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/paper-button-dark.svg"><img src="../../assets/paper-button-light.svg" alt="Read the ECR paper on Zenodo" width="250" height="40"></picture></a>
-<a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/ecr-repo-button-dark.svg"><img src="../../assets/ecr-repo-button-light.svg" alt="Open the ECR repository on GitHub" width="250" height="40"></picture></a>
-<br>
-<sub><a href="https://github.com/pierridotite/explore-compile-replay#paper">인용하기 (BibTeX)</a></sub>
-</p>
 
 ## 실제 실행
 
@@ -151,32 +128,12 @@ Claude Haiku부터 OpenRouter, DeepSeek, Kimi, GLM, MiniMax, Qwen까지 Anthropi
 
 LocalSend의 버그 46개 중 34개는 글자 크기나 접근성과 무관했습니다: 끊긴 흐름, 조용한 실패, 누락된 번역, 태블릿 레이아웃. 스크린샷, 모든 발견 사항, 다시 실행하는 명령: [docs/examples.md](../../docs/examples.md).
 
-**직접 만든 앱을 테스트해 보셨나요?** [이 목록에 추가하세요](https://github.com/pierridotite/mobile-agent-testers/issues/new?template=show-your-app.yml): 앱, 기기, 에이전트가 찾은 것, 그리고 공개 링크(실행 결과, 또는 앱 저장소에 연 이슈). 개발자에게 보고된 버그가 있는 앱이 먼저 나옵니다. 목록에 오르면 README에 [배지](../../docs/share.md#the-badge)를 붙이세요.
-
 ## 기여하기
 
-[가져갈 수 있는 이슈들이 준비되어 있습니다](https://github.com/pierridotite/mobile-agent-testers/issues/9), 일부는 [good first issue](https://github.com/pierridotite/mobile-agent-testers/labels/good%20first%20issue)입니다: 새 페르소나, 다른 에이전트 CLI, GitLab CI, 번역. 두 사람이 같은 것을 만들지 않도록 가져갈 이슈에 댓글을 남겨 주세요. [CONTRIBUTING.md](../../CONTRIBUTING.md)에 각 작업이 어디서 시작되고 오프라인에서 테스트하는 방법이 나와 있습니다. PR이 병합되었거나 자신의 앱에서 실행해 보셨나요? [작업을 공유해 주세요](../../docs/share.md).
-
-## 팀을 위한 호스팅 버전(탐색 중)
-
-여기 워크플로는 무료, 오픈 소스, 완전한 상태로 유지됩니다. 비공개 앱을 쓰는 팀을 위한 호스팅 버전을 탐색하고 있습니다: macOS 러너 포함(비공개 저장소에서는 GitHub이 macOS 1분을 10분으로 계산합니다) 및 보고서를 제품 관리자를 포함한 팀 전체와 공유하는 웹 대시보드.
-
-팀에 도움이 될까요? [세 가지 질문에 답하기](https://github.com/pierridotite/mobile-agent-testers/issues/new?template=teams.yml) 또는 [LinkedIn으로 메시지 보내기](https://www.linkedin.com/in/pierre-raffalli/). 이미 자신의 앱에서 실행해 보셨나요? [무엇을 찾았고 무엇이 방해되었는지 알려 주세요](https://github.com/pierridotite/mobile-agent-testers/issues/new?template=usage-feedback.yml).
-
-## 스타 기록
-
-<a href="https://star-history.com/#pierridotite/mobile-agent-testers&Date"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date&theme=dark"><img src="https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date" alt="Star History Chart"></picture></a>
+[CONTRIBUTING.md](../../CONTRIBUTING.md)
 
 ## 크레딧
 
 [Claude Code](https://docs.claude.com/en/docs/claude-code) ·
 [AXe](https://github.com/cameroncooke/axe) ·
 [android-emulator-runner](https://github.com/ReactiveCircus/android-emulator-runner)
-
-## 기여자
-
-기여해 주신 모든 분께 감사드립니다. 돕고 싶으신가요? [여기서 시작하세요](../../CONTRIBUTING.md).
-
-<a href="https://github.com/pierridotite/mobile-agent-testers/graphs/contributors"><img src="https://contrib.rocks/image?repo=pierridotite/mobile-agent-testers" alt="기여자" /></a>
-
-Pierre Raffalli 제작 · [LinkedIn](https://www.linkedin.com/in/pierre-raffalli/) · [GitHub](https://github.com/pierridotite) · MIT 라이선스

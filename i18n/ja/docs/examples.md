@@ -67,4 +67,4 @@ gh workflow run agent-testers.yml -f app_dir=. -f app_id=com.ichi2.anki -f brief
 
 [flutter/packages のサンプルアプリ](https://github.com/flutter/packages/tree/main/packages/animations/example)で、Pixel 7 のエージェントとフランス語の iPhone SE のエージェントが、それぞれ同じタイプミス「Streamling your courses」（[110 行目](https://github.com/flutter/packages/blob/main/packages/animations/example/lib/shared_axis_transition.dart#L110)）を報告し、Android のほうはアプリがダークモードに対応していないことにも気づきました。19 分、モデル使用量 0.47 ドル。
 
-自分のアプリで試しましたか？[見つかったものを共有](https://github.com/pierridotite/mobile-agent-testers/issues/new?title=Finding:%20)してもらえれば、[実行記録](../../../docs/runs/)に加えます。これらのアプリのメンテナーの方で、間違った指摘があると思われる場合は issue を開いてください。修正して実行し直します。
+自分のアプリで試しましたか？[見つかったものを共有](https://github.com/youneselhafili/mobile-agent-testers/issues/new?title=Finding:%20)してもらえれば、[実行記録](../../../docs/runs/)に加えます。これらのアプリのメンテナーの方で、間違った指摘があると思われる場合は issue を開いてください。修正して実行し直します。

@@ -6,23 +6,14 @@
 
 **20 tester AI trên 20 chiếc điện thoại khác nhau, chạy song song, trên các runner miễn phí của GitHub.**
 
-[![Tests](https://github.com/pierridotite/mobile-agent-testers/actions/workflows/tests.yml/badge.svg)](https://github.com/pierridotite/mobile-agent-testers/actions/workflows/tests.yml)
-[![Stars](https://img.shields.io/github/stars/pierridotite/mobile-agent-testers?style=flat)](https://github.com/pierridotite/mobile-agent-testers/stargazers)
+[![Tests](https://github.com/youneselhafili/mobile-agent-testers/actions/workflows/tests.yml/badge.svg)](https://github.com/youneselhafili/mobile-agent-testers/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](../../LICENSE)
 ![iOS + Android](https://img.shields.io/badge/platforms-iOS%20%2B%20Android-blue)
 ![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-orange)
-[![Paper](https://img.shields.io/badge/paper-Explore--Compile--Replay-18181B)](https://doi.org/10.5281/zenodo.24565285)
 
-**[Ví dụ](docs/examples.md)** · **[Demo dashboard](https://pierridotite.github.io/mobile-agent-testers/)** · **[So sánh](../../docs/compare.md)** · **[FAQ](docs/faq.md)** · **[Personas](../../personas.json)** · **[Đóng góp](../../CONTRIBUTING.md)**
+**[Ví dụ](docs/examples.md)** · **[So sánh](../../docs/compare.md)** · **[FAQ](docs/faq.md)** · **[Personas](../../personas.json)** · **[Đóng góp](../../CONTRIBUTING.md)**
 
 <sub>[English](../../README.md) · [简体中文](../zh-CN/README.md) · [日本語](../ja/README.md) · [Español](../es/README.md) · [Português](../pt-BR/README.md) · Tiếng Việt · [Türkçe](../tr/README.md) · [Deutsch](../de/README.md) · [हिन्दी](../hi/README.md) · [한국어](../ko/README.md) · [العربية](../ar/README.md) · [Русский](../ru/README.md) · [Bahasa Indonesia](../id/README.md) · [Italiano](../it/README.md) · [Svenska](../sv/README.md) · [Polski](../pl/README.md) · [Shqip](../sq/README.md) · [繁體中文](../zh-TW/README.md) · [मराठी](../mr/README.md)</sub>
-
-<sub>Thuộc bộ agent tester dựa trên ECR: **mobile-agent-testers** · [web-agent-testers](https://github.com/pierridotite/web-agent-testers) · [Explore-Compile-Replay](https://github.com/pierridotite/explore-compile-replay) · [trang chủ](https://pierridotite.github.io/explore-compile-replay/)</sub>
-
-<a href="https://www.linkedin.com/in/pierre-raffalli/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/linkedin-follow-dark.svg"><img src="../../assets/linkedin-follow-light.svg" alt="Follow Pierre Raffalli on LinkedIn" width="250" height="40"></picture></a>
-<a href="https://doi.org/10.5281/zenodo.24565285"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/paper-button-dark.svg"><img src="../../assets/paper-button-light.svg" alt="Read the ECR paper on Zenodo" width="250" height="40"></picture></a><br>
-<a href="https://trendshift.io/repositories/371956?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-371956" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/371956/daily?language=Python" alt="pierridotite%2Fmobile-agent-testers | Trendshift" width="250" height="55"/></a>
-<a href="https://trendshift.io/repositories/371956?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-371956" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/371956/daily" alt="pierridotite%2Fmobile-agent-testers | Trendshift" width="250" height="55"/></a>
 
 <sub>Bản dịch của README tiếng Anh: có thể chậm hơn bản gốc, bản chuẩn là [README.md](../../README.md).</sub>
 
@@ -40,13 +31,10 @@ Multiplatform, Capacitor và .NET MAUI.
 
 **Nó không phải là gì.** Không thay thế các bài kiểm thử E2E cho thanh toán, đăng nhập hay tính toàn vẹn dữ liệu: các lần chạy agent không tất định và một phát hiện có thể sai, nên hãy để chúng không chặn pipeline. Không bảo đảm độ phủ, không kiểm thử hiệu năng hay bảo mật ứng dụng của bạn, và vẫn cần bảo trì: brief và các trace đã lưu phải theo kịp ứng dụng. [docs/scope.md](../../docs/scope.md)
 
-> [!TIP]
-> **Bạn muốn test một website?** [web-agent-testers](https://github.com/pierridotite/web-agent-testers) chạy các tester đóng vai persona trên trình duyệt máy tính và điện thoại từ Claude Code, và biến mỗi đường đi thành một test Playwright.
-
 ## Bắt đầu nhanh
 
 ```bash
-gh repo create my-testers --public --template pierridotite/mobile-agent-testers --clone
+gh repo clone youneselhafili/mobile-agent-testers my-testers
 cd my-testers && ./setup.sh           # key pair + secrets + Claude token (Windows: .\setup.ps1)
 gh workflow run agent-testers.yml     # demo: 2 Android + 2 iOS testers, ~20 min
 bash scripts/collect.sh <run id>      # decrypts reports, groups duplicates: runs/<id>/SUMMARY.md
@@ -62,7 +50,7 @@ gh workflow run agent-testers.yml -f source_repo=you/app -f app_id=com.you.app \
 Hoặc để Claude cài đặt cho ứng dụng của bạn:
 
 ```
-/plugin marketplace add pierridotite/mobile-agent-testers
+/plugin marketplace add youneselhafili/mobile-agent-testers
 /plugin install mobile-agent-testers@mobile-agent-testers
 ```
 
@@ -124,26 +112,15 @@ Maestro hay Appium chạy các test bạn viết. Các agent này tìm những g
 
 ## Xem mọi màn hình trên một bản đồ
 
-<a href="https://pierridotite.github.io/mobile-agent-testers/"><img src="../../assets/dashboard.png" alt="Dashboard: mọi màn hình của ứng dụng trên một bản đồ, mỗi tester một làn màu trên từng mũi tên, bản đồ nhiệt trên từng màn hình, màn hình đang chọn ở bên phải" width="100%"></a>
+<img src="../../assets/dashboard.png" alt="Dashboard: mọi màn hình của ứng dụng trên một bản đồ, mỗi tester một làn màu trên từng mũi tên, bản đồ nhiệt trên từng màn hình, màn hình đang chọn ở bên phải" width="100%">
 
 Mọi màn hình mà các tester đã đến, đường đi của mỗi người một màu riêng và bản đồ nhiệt cho thấy họ đã chạm vào đâu. Chọn một thiết bị trong menu Device để xem các màn hình theo hình dạng của nó (điện thoại hay máy tính bảng) và bản đồ nhiệt riêng. Bình luận một màn hình, hoặc biến điều sai trên đó thành một phép kiểm tra.
-
-<p align="center"><a href="https://pierridotite.github.io/mobile-agent-testers/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/demo-try-dark.svg"><img src="../../assets/demo-try-light.svg" alt="Thử bản demo ngay trên trình duyệt" width="190" height="54"></picture></a></p>
 
 Trên lần chạy của bạn: `python3 scripts/dashboard.py runs/<id>`. Nó chạy trên máy của bạn và kết quả không bao giờ rời khỏi máy ([docs/dashboard.md](../../docs/dashboard.md)).
 
 ## Mỗi lỗi trở thành một bài test
 
 Tester tìm ra lỗi đã đi một đường mà không script nào viết ra. Mỗi tester Android giữ đường đi đó dưới dạng một trace, mỗi lần chạm được đặt tên theo phần tử nằm dưới ngón tay. Với `-f replay_path=true`, đường đi được phát lại trên cùng điện thoại ngay sau agent, không cần mô hình. Một phép kiểm tra thêm trên bản đồ đưa lỗi vào bài test: lần phát lại báo `bug` khi lỗi còn đó và `fixed` khi nó đã hết ([docs/replay.md](../../docs/replay.md)).
-
-Các trace theo Explore-Compile-Replay (ECR), định dạng mở của tôi, biên dịch đường đi của agent thành một flow [Maestro](https://maestro.dev). Hiện chỉ có Android. ECR có kho mã riêng và một bài báo, được đo trên LocalSend bằng các trace do chính những tester này ghi lại: không có hồi quy được cài vào nào kết thúc màu xanh, và một lần sửa chỉ một bước được chấp nhận cho 25 trong 26 trace bị hỏng do một đoạn văn bản được viết lại.
-
-<p align="center">
-<a href="https://doi.org/10.5281/zenodo.24565285"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/paper-button-dark.svg"><img src="../../assets/paper-button-light.svg" alt="Read the ECR paper on Zenodo" width="250" height="40"></picture></a>
-<a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/ecr-repo-button-dark.svg"><img src="../../assets/ecr-repo-button-light.svg" alt="Open the ECR repository on GitHub" width="250" height="40"></picture></a>
-<br>
-<sub><a href="https://github.com/pierridotite/explore-compile-replay#paper">Trích dẫn (BibTeX)</a></sub>
-</p>
 
 ## Các lần chạy thật
 
@@ -162,32 +139,12 @@ Các lần chạy thật trên các ứng dụng mã nguồn mở, không gài s
 
 34 trong số 46 bug của LocalSend không liên quan gì đến cỡ chữ hay khả năng tiếp cận: các luồng bị hỏng, lỗi âm thầm, thiếu bản dịch, bố cục máy tính bảng. Ảnh chụp màn hình, mọi phát hiện và các lệnh để chạy lại chúng: [docs/examples.vi.md](docs/examples.md).
 
-**Bạn đã thử trên ứng dụng của mình?** [Thêm nó vào danh sách này](https://github.com/pierridotite/mobile-agent-testers/issues/new?template=show-your-app.yml): ứng dụng, điện thoại, những gì agent tìm thấy, và một liên kết công khai (lần chạy của bạn, hoặc issue bạn đã mở trong repository của ứng dụng). Ứng dụng có bug đã báo cho nhà phát triển được xếp trước. Khi đã có tên trong danh sách, hãy gắn [huy hiệu](../../docs/share.md#the-badge) vào README của bạn.
-
 ## Đóng góp
 
-[Có các issue đang chờ người nhận](https://github.com/pierridotite/mobile-agent-testers/issues/9), một số là [good first issue](https://github.com/pierridotite/mobile-agent-testers/labels/good%20first%20issue): persona mới, một agent CLI khác, GitLab CI, bản dịch. Hãy bình luận vào issue bạn nhận để hai người không làm trùng nhau. [CONTRIBUTING.md](../../CONTRIBUTING.md) cho biết mỗi việc bắt đầu từ đâu và cách test ngoại tuyến. Pull request của bạn đã được merge, hay bạn đã chạy nó trên ứng dụng của mình? [Hãy giới thiệu việc bạn làm](../../docs/share.md).
-
-## Phiên bản hosted cho nhóm (đang thăm dò)
-
-Workflow ở đây vẫn miễn phí, mã nguồn mở và đầy đủ. Tôi đang thăm dò một phiên bản hosted cho các nhóm có ứng dụng riêng tư: kèm macOS runner (trên một repo riêng tư, GitHub tính mỗi phút macOS gấp mười lần) và một dashboard web để chia sẻ các báo cáo với cả nhóm, gồm cả các quản lý sản phẩm.
-
-Điều đó có giúp ích cho nhóm của bạn không? [Trả lời ba câu hỏi](https://github.com/pierridotite/mobile-agent-testers/issues/new?template=teams.yml) hoặc [viết cho tôi trên LinkedIn](https://www.linkedin.com/in/pierre-raffalli/). Đã chạy nó trên ứng dụng của bạn rồi? [Kể cho tôi nó đã tìm thấy gì và điều gì gây trở ngại](https://github.com/pierridotite/mobile-agent-testers/issues/new?template=usage-feedback.yml).
-
-## Lịch sử star
-
-<a href="https://star-history.com/#pierridotite/mobile-agent-testers&Date"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date&theme=dark"><img src="https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date" alt="Star History Chart"></picture></a>
+[CONTRIBUTING.md](../../CONTRIBUTING.md)
 
 ## Ghi công
 
 [Claude Code](https://docs.claude.com/en/docs/claude-code) ·
 [AXe](https://github.com/cameroncooke/axe) ·
 [android-emulator-runner](https://github.com/ReactiveCircus/android-emulator-runner)
-
-## Người đóng góp
-
-Cảm ơn tất cả những người đã đóng góp. Muốn giúp một tay? [Bắt đầu tại đây](../../CONTRIBUTING.md).
-
-<a href="https://github.com/pierridotite/mobile-agent-testers/graphs/contributors"><img src="https://contrib.rocks/image?repo=pierridotite/mobile-agent-testers" alt="Contributors" /></a>
-
-Được làm bởi Pierre Raffalli · [LinkedIn](https://www.linkedin.com/in/pierre-raffalli/) · [GitHub](https://github.com/pierridotite) · Giấy phép MIT

@@ -29,7 +29,7 @@ ORDER = {"blocker": 0, "major": 1, "minor": 2, "cosmetic": 3}
 RESULTS = ("yes", "unclear", "no")   # answers of briefs/reproduce.md, in table order
 GOALS = ("yes", "partly", "no")      # goal_reached of briefs/improve.md
 IMPACTS = ("high", "medium", "low")
-REPO = "https://github.com/pierridotite/mobile-agent-testers"
+REPO = "https://github.com/youneselhafili/mobile-agent-testers"
 
 
 def credit(markdown=True):

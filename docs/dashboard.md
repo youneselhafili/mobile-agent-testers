@@ -2,9 +2,9 @@
 
 Each Android tester leaves its path in `trace.json` ([docs/replay.md](replay.md)). The dashboard draws every screen of the app as a map, puts the paths of the testers on it, and lets you comment each screen or turn what is wrong on it into a check that the replay verifies.
 
-<a href="https://pierridotite.github.io/mobile-agent-testers/"><img src="../assets/dashboard.png" alt="The map of LocalSend: every screen as a card, read left to right from the launch, a colored line for each tester, dashed lines where only the robot went, an overview on the right" width="900"></a>
+<img src="../assets/dashboard.png" alt="The map of LocalSend: every screen as a card, read left to right from the launch, a colored line for each tester, dashed lines where only the robot went, an overview on the right" width="900">
 
-[Try the demo online](https://pierridotite.github.io/mobile-agent-testers/), on LocalSend, a real open-source app, or [watch the video](../assets/dashboard-demo.mp4).
+`--demo` below opens it on LocalSend, a real open-source app, or [watch the video](../assets/dashboard-demo.mp4).
 
 ```bash
 bash scripts/collect.sh <run id>                 # decrypts the results into runs/<run id>/
@@ -63,7 +63,7 @@ Drag to move the map, scroll or use + and − to zoom, Fit shows it whole. Comme
 
 ## From a finding to a test
 
-A trace recorded from an agent is a path with no check: replayed, it only proves that the taps still work. The checks come from here. A check added on a screen becomes an oracle of the step that led to that screen, in `checkpoints` of `trace.json`: `visible` or `notVisible`, of an element found by its name or its id, never by a position or by its rank among elements with the same name: "visible" holds when any element with that name is on the screen, "not visible" when none is. "Known bug" records it as `observed: "failed"`: the compiled flow is red until the bug is fixed, then "Fixed" keeps the check as a guard ([Explore-Compile-Replay](https://github.com/pierridotite/explore-compile-replay), "a defect is a test").
+A trace recorded from an agent is a path with no check: replayed, it only proves that the taps still work. The checks come from here. A check added on a screen becomes an oracle of the step that led to that screen, in `checkpoints` of `trace.json`: `visible` or `notVisible`, of an element found by its name or its id, never by a position or by its rank among elements with the same name: "visible" holds when any element with that name is on the screen, "not visible" when none is. "Known bug" records it as `observed: "failed"`: the compiled flow is red until the bug is fixed, then "Fixed" keeps the check as a guard (Explore-Compile-Replay, "a defect is a test").
 
 Only checks can change. The steps stay as the agent explored them, the server refuses a trace whose steps differ, and the first save keeps the explored trace as `trace.explored.json`. Step ids never change. No check is verified when you write it: the first replay on the unchanged app does ([docs/replay.md](replay.md)).
 

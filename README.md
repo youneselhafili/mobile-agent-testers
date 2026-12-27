@@ -8,7 +8,7 @@
 
 **مختبِرو Younes Elhafili بالذكاء الاصطناعي**
 
-مبني على مشروع [mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers) لصاحبه Pierre Raffalli، برخصة [MIT](LICENSE).
+تم تحسين المشروع وتطويره من طرف Younes Elhafili.
 
 [<img src="assets/testers-20-ar.gif" alt="20 هاتفًا تختبر التطبيق نفسه، وكل مختبِر يكتب الأخطاء التي وجدها" width="800">](assets/testers-20-ar.mp4)
 
@@ -94,10 +94,10 @@ gh workflow run agent-testers.yml -f app=myapp
 - يُختبر AnyLens مع تطبيقه على الحاسوب، لأن أغلب شاشاته لا تُفتح من دونه.
 - يفهم المختبِر أيضًا التطبيقات التي ترسم شاشتها بنفسها.
 
-الشرح الكامل بالإنجليزية في [docs](docs/configuration.md) وفي [المشروع الأصلي](https://github.com/pierridotite/mobile-agent-testers).
+الشرح الكامل بالإنجليزية في [docs](docs/configuration.md).
 
 ## الرخصة
 
-[MIT](LICENSE). المشروع الأصلي: Copyright (c) 2026 Pierre Raffalli. التعديلات: Copyright (c) 2026 Younes Elhafili.
+رخصة MIT. أسطر حقوق النشر في ملف [LICENSE](LICENSE).
 
 </div>

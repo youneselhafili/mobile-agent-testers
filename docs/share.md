@@ -1,6 +1,6 @@
 # Share your work
 
-You fixed an issue, added a persona, or ran the testers on your own app: show it. A post from the person who did the work says more than one from me, and it is how the next contributor finds the project.
+You fixed an issue, added a persona, or ran the testers on your own app: show it. A post from the person who did the work says more than any other, and it is how the next contributor finds the project.
 
 ## What you can reuse
 
@@ -18,10 +18,10 @@ Your own material is better. Run with `-f record_video=true` and you get a scree
 
 If the testers run on your app, add this to your README:
 
-[![tested with mobile-agent-testers](https://img.shields.io/badge/tested%20with-mobile--agent--testers-18181B)](https://github.com/pierridotite/mobile-agent-testers)
+[![tested with mobile-agent-testers](https://img.shields.io/badge/tested%20with-mobile--agent--testers-18181B)](https://github.com/youneselhafili/mobile-agent-testers)
 
 ```md
-[![tested with mobile-agent-testers](https://img.shields.io/badge/tested%20with-mobile--agent--testers-18181B)](https://github.com/pierridotite/mobile-agent-testers)
+[![tested with mobile-agent-testers](https://img.shields.io/badge/tested%20with-mobile--agent--testers-18181B)](https://github.com/youneselhafili/mobile-agent-testers)
 ```
 
 ## Writing the post
@@ -45,8 +45,8 @@ Posts, talks and apps tested in public. Add yours with a pull request, one line 
 
 Apps:
 
-- [LocalSend](runs/localsend-20.md), 20 phones in 14 languages, by Pierre Raffalli
-- [AnkiDroid and Flutter's animations sample](examples.md), by Pierre Raffalli
+- [LocalSend](runs/localsend-20.md), 20 phones in 14 languages
+- [AnkiDroid and Flutter's animations sample](examples.md)
 
 Posts and talks:
 
@@ -58,8 +58,6 @@ Posts and talks:
 
 To remove it everywhere, set `SUMMARY_CREDIT=0` before you run `collect.sh`, `draft_issues.py` or `notify.py`.
 
-## Citing the project
+## The license
 
-In a paper, a talk or a product page, cite the repository. The "Cite this repository" button on GitHub gives the reference, from [CITATION.cff](../CITATION.cff).
-
-The license asks one thing: keep the copyright notice when you copy the code ([LICENSE](../LICENSE), [NOTICE](../NOTICE)). A link back is not required. It is appreciated.
+The license asks one thing: keep the copyright lines and the license text when you copy the code ([LICENSE](../LICENSE), [NOTICE](../NOTICE)).

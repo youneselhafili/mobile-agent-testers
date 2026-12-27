@@ -67,4 +67,4 @@ gh workflow run agent-testers.yml -f app_dir=. -f app_id=com.ichi2.anki -f brief
 
 In the [example app of flutter/packages](https://github.com/flutter/packages/tree/main/packages/animations/example), an agent on a Pixel 7 and another on an iPhone SE in French each reported the same typo, "Streamling your courses" ([line 110](https://github.com/flutter/packages/blob/main/packages/animations/example/lib/shared_axis_transition.dart#L110)), and the Android one noticed the app ignores dark mode. 19 minutes, $0.47 of model usage.
 
-Ran it on your app? [Share what it found](https://github.com/pierridotite/mobile-agent-testers/issues/new?title=Finding:%20) and it goes in [the runs](runs/). If you maintain one of these apps and think a finding is wrong, open an issue and it gets fixed and run again.
+Ran it on your app? [Share what it found](https://github.com/youneselhafili/mobile-agent-testers/issues/new?title=Finding:%20) and it goes in [the runs](runs/). If you maintain one of these apps and think a finding is wrong, open an issue and it gets fixed and run again.

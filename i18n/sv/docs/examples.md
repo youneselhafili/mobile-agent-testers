@@ -67,4 +67,4 @@ gh workflow run agent-testers.yml -f app_dir=. -f app_id=com.ichi2.anki -f brief
 
 I [exempelappen i flutter/packages](https://github.com/flutter/packages/tree/main/packages/animations/example) rapporterade en agent på en Pixel 7 och en annan på en iPhone SE på franska var och en samma stavfel, "Streamling your courses" ([rad 110](https://github.com/flutter/packages/blob/main/packages/animations/example/lib/shared_axis_transition.dart#L110)), och Android-agenten märkte att appen ignorerar mörkt läge. 19 minuter, $0,47 i modellanvändning.
 
-Körde du den på din app? [Dela vad den hittade](https://github.com/pierridotite/mobile-agent-testers/issues/new?title=Finding:%20) så hamnar det i [körningarna](../../../docs/runs/). Om du underhåller en av dessa appar och tycker att ett fynd är fel, öppna ett issue så rättas det och körs igen.
+Körde du den på din app? [Dela vad den hittade](https://github.com/youneselhafili/mobile-agent-testers/issues/new?title=Finding:%20) så hamnar det i [körningarna](../../../docs/runs/). Om du underhåller en av dessa appar och tycker att ett fynd är fel, öppna ett issue så rättas det och körs igen.

@@ -4,9 +4,9 @@ The [demo app](../../demo-app) has [11 deliberate bugs](../../demo-app/BUGS.md) 
 
 | Run | Agents | Cost | Bugs reported by at least one agent |
 |---|---|---|---|
-| [51037231844](https://github.com/pierridotite/mobile-agent-testers/actions/runs/51037231844) | 3 Android, 2 iOS | $0.72 | 8 of 11 (not 3, 5, 8) |
-| [51043285297](https://github.com/pierridotite/mobile-agent-testers/actions/runs/51043285297) | 3 Android | $0.48 | 10 of 11 (not 3) |
-| [51052330072](https://github.com/pierridotite/mobile-agent-testers/actions/runs/51052330072) | 2 Android, 2 iOS, after the iOS fix | $0.66 | 10 of 11 (not 3) |
+| 51037231844 | 3 Android, 2 iOS | $0.72 | 8 of 11 (not 3, 5, 8) |
+| 51043285297 | 3 Android | $0.48 | 10 of 11 (not 3) |
+| 51052330072 | 2 Android, 2 iOS, after the iOS fix | $0.66 | 10 of 11 (not 3) |
 
 By agent, bugs reported out of 11:
 

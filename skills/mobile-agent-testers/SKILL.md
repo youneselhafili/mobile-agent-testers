@@ -10,7 +10,7 @@ one phone per persona (Android emulators on Linux runners, iOS Simulators on
 macOS runners), lets a Claude Code agent use the app like a new user, and
 returns encrypted reports with screenshots, merged into one SUMMARY.md.
 
-Template and full docs: https://github.com/pierridotite/mobile-agent-testers
+Template and full docs: https://github.com/youneselhafili/mobile-agent-testers
 
 ## 1. Tell the user the rules before anything else
 
@@ -31,7 +31,7 @@ Template and full docs: https://github.com/pierridotite/mobile-agent-testers
 This plugin does not download or run the template's code. The user creates
 the testers repo themselves, in their own terminal, by following the
 "Quick start" of the template README:
-https://github.com/pierridotite/mobile-agent-testers#quick-start
+https://github.com/youneselhafili/mobile-agent-testers#quick-start
 
 Ask where the testers should live and whether the repo can be public (see the
 rules above), point them to that section, and wait until they say the repo

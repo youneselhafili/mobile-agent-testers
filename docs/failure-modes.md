@@ -24,8 +24,8 @@ A replay never says `pass` for a path it did not finish. It stops at the first s
 
 | Cause | Seen in | Effect |
 |---|---|---|
-| A first-launch screen (permission, "All files access", outdated WebView) that the agent passed but the replay does not meet in the same state | AnkiDroid 2.25.3, run [50371056042](https://github.com/pierridotite/mobile-agent-testers/actions/runs/50371056042): 0 of 10 first replays passed, all stopped at step 3 | every replay stops early |
-| A dialog or the keyboard left open after typing | LocalSend v1.19.1, run [50371068290](https://github.com/pierridotite/mobile-agent-testers/actions/runs/50371068290): 4 of 10 first replays passed | stops right after `inputText` |
+| A first-launch screen (permission, "All files access", outdated WebView) that the agent passed but the replay does not meet in the same state | AnkiDroid 2.25.3, run 50371056042: 0 of 10 first replays passed, all stopped at step 3 | every replay stops early |
+| A dialog or the keyboard left open after typing | LocalSend v1.19.1, run 50371068290: 4 of 10 first replays passed | stops right after `inputText` |
 | A target named by content that changes per run (a random device name) | same LocalSend run | `target_not_found` |
 | A relaunch, or a dialog barrier with a localized label | same LocalSend run | stops after the relaunch or at the barrier |
 | Dirty state from an earlier step (data, permissions, login) | any app with a backend | the path is valid on a fresh install only |

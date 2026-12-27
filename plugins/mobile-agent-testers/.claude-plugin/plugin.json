@@ -5,10 +5,10 @@
   "icon": ".claude-plugin/icon.png",
   "version": "0.3.1",
   "author": {
-    "name": "Pierre Raffalli",
-    "url": "https://www.linkedin.com/in/pierre-raffalli/"
+    "name": "Younes Elhafili",
+    "url": "https://github.com/youneselhafili"
   },
-  "homepage": "https://github.com/pierridotite/mobile-agent-testers",
+  "homepage": "https://github.com/youneselhafili/mobile-agent-testers",
   "license": "MIT",
   "keywords": [
     "mobile",
@@ -19,7 +19,7 @@
     "agents",
     "github-actions"
   ],
-  "repository": "https://github.com/pierridotite/mobile-agent-testers",
-  "supportUrl": "https://github.com/pierridotite/mobile-agent-testers/issues",
-  "privacyPolicyUrl": "https://github.com/pierridotite/mobile-agent-testers/blob/main/PRIVACY.md"
+  "repository": "https://github.com/youneselhafili/mobile-agent-testers",
+  "supportUrl": "https://github.com/youneselhafili/mobile-agent-testers/issues",
+  "privacyPolicyUrl": "https://github.com/youneselhafili/mobile-agent-testers/blob/main/PRIVACY.md"
 }

@@ -26,10 +26,10 @@ The tests run `render --check`, so the tables cannot drift from the data.
 
 | Series | App and build | Traces | Replays | Gave what the trace recorded | False alarms on an unchanged app | Stops seen | Runs |
 |---|---|---|---|---|---|---|---|
-| Demo app, before 1b259aa | Tiny Todo (demo-app) at 4b0d2a9 | 2 | 40 | 35 (88%) | 5 | oracle_failed | [45691491055](https://github.com/pierridotite/mobile-agent-testers/actions/runs/45691491055), [45691503497](https://github.com/pierridotite/mobile-agent-testers/actions/runs/45691503497) |
-| Demo app, after 1b259aa (the app is cleared before each replay) | Tiny Todo (demo-app) at cd31933 | 2 | 60 | 60 (100%) | 0 | none | [45696959001](https://github.com/pierridotite/mobile-agent-testers/actions/runs/45696959001), [45696967906](https://github.com/pierridotite/mobile-agent-testers/actions/runs/45696967906), [45696981152](https://github.com/pierridotite/mobile-agent-testers/actions/runs/45696981152) |
-| LocalSend, 20 replays per kept trace | LocalSend v1.19.0, the APK of the explorations | 7 | 140 | 137 (98%) | 3 | oracle_failed | [45717206733](https://github.com/pierridotite/mobile-agent-testers/actions/runs/45717206733) |
-| LocalSend, 3 replays per kept trace | LocalSend v1.19.0, built again from the same commit | 7 | 21 | 20 (95%) | 1 | oracle_failed | [45772317572](https://github.com/pierridotite/mobile-agent-testers/actions/runs/45772317572) |
+| Demo app, before 1b259aa | Tiny Todo (demo-app) at 4b0d2a9 | 2 | 40 | 35 (88%) | 5 | oracle_failed | 45691491055, 45691503497 |
+| Demo app, after 1b259aa (the app is cleared before each replay) | Tiny Todo (demo-app) at cd31933 | 2 | 60 | 60 (100%) | 0 | none | 45696959001, 45696967906, 45696981152 |
+| LocalSend, 20 replays per kept trace | LocalSend v1.19.0, the APK of the explorations | 7 | 140 | 137 (98%) | 3 | oracle_failed | 45717206733 |
+| LocalSend, 3 replays per kept trace | LocalSend v1.19.0, built again from the same commit | 7 | 21 | 20 (95%) | 1 | oracle_failed | 45772317572 |
 
 ### 1b. A scripted tester on the demo app, then one replay (`replay-check.yml`)
 
@@ -42,22 +42,22 @@ The tests run `render --check`, so the tables cannot drift from the data.
 
 | Agents | App and build | Paths replayed once | Passed | Stopped on | Stop types | Model usage of the agents | Runs |
 |---|---|---|---|---|---|---|---|
-| 10 personas, exploration, twice | LocalSend v1.19.0 | 20 | 10 (50%) | 7/12, 7/18, 9/14, 4/30, 21/27, 13/17, 11/20, 7/23, 15/15, 4/23 | target_not_found 10 | $4.27 for 20 | [45701272440](https://github.com/pierridotite/mobile-agent-testers/actions/runs/45701272440), [45706788156](https://github.com/pierridotite/mobile-agent-testers/actions/runs/45706788156) |
-| 4 personas, rerun 5 times | LocalSend v1.19.0 | 20 | 12 (60%) | 7/20, 7/21, 7/22, 13/20, 9/22, 14/17, 9/24, 7/14 | target_not_found 8 | $3.90 for 20 | [45779353667](https://github.com/pierridotite/mobile-agent-testers/actions/runs/45779353667), [45780731867](https://github.com/pierridotite/mobile-agent-testers/actions/runs/45780731867), [45780746421](https://github.com/pierridotite/mobile-agent-testers/actions/runs/45780746421), [45780760755](https://github.com/pierridotite/mobile-agent-testers/actions/runs/45780760755), [45780775770](https://github.com/pierridotite/mobile-agent-testers/actions/runs/45780775770) |
-| 10 personas | LocalSend v1.19.1 | 10 | 4 (40%) | 7/13, 13/20, 7/8, 14/21, 13/18, 17/25 | target_not_found 6 | $1.27 for 10 | [50371068290](https://github.com/pierridotite/mobile-agent-testers/actions/runs/50371068290) |
-| 10 personas | AnkiDroid 2.25.3, release APK | 10 | 0 (0%) | 3/67, 3/55, 3/52, 3/57, 3/62, 3/55, 3/55, 3/61, 3/41, 11/50 | target_not_found 10 | $2.42 for 10 | [50371056042](https://github.com/pierridotite/mobile-agent-testers/actions/runs/50371056042) |
+| 10 personas, exploration, twice | LocalSend v1.19.0 | 20 | 10 (50%) | 7/12, 7/18, 9/14, 4/30, 21/27, 13/17, 11/20, 7/23, 15/15, 4/23 | target_not_found 10 | $4.27 for 20 | 45701272440, 45706788156 |
+| 4 personas, rerun 5 times | LocalSend v1.19.0 | 20 | 12 (60%) | 7/20, 7/21, 7/22, 13/20, 9/22, 14/17, 9/24, 7/14 | target_not_found 8 | $3.90 for 20 | 45779353667, 45780731867, 45780746421, 45780760755, 45780775770 |
+| 10 personas | LocalSend v1.19.1 | 10 | 4 (40%) | 7/13, 13/20, 7/8, 14/21, 13/18, 17/25 | target_not_found 6 | $1.27 for 10 | 50371068290 |
+| 10 personas | AnkiDroid 2.25.3, release APK | 10 | 0 (0%) | 3/67, 3/55, 3/52, 3/57, 3/62, 3/55, 3/55, 3/61, 3/41, 11/50 | target_not_found 10 | $2.42 for 10 | 50371056042 |
 
 ### 3. The same agent run, started again
 
 | Repeat of | Run | Agents | Model usage | Per agent, median (min to max) | Turns, median (min to max) | First replay passed |
 |---|---|---|---|---|---|---|
-| LocalSend v1.19.0, 10 personas, same inputs | [45701272440](https://github.com/pierridotite/mobile-agent-testers/actions/runs/45701272440) | 10 | $2.19 | $0.20 ($0.18 to $0.36) | 22.5 (19 to 46) | 5 of 10 |
-| LocalSend v1.19.0, 10 personas, same inputs | [45706788156](https://github.com/pierridotite/mobile-agent-testers/actions/runs/45706788156) | 10 | $2.08 | $0.21 ($0.16 to $0.26) | 24.5 (17 to 30) | 5 of 10 |
-| LocalSend v1.19.0, 4 personas, same brief and APK | [45779353667](https://github.com/pierridotite/mobile-agent-testers/actions/runs/45779353667) | 4 | $0.99 | $0.23 ($0.21 to $0.31) | 29.5 (29 to 31) | 2 of 4 |
-| LocalSend v1.19.0, 4 personas, same brief and APK | [45780731867](https://github.com/pierridotite/mobile-agent-testers/actions/runs/45780731867) | 4 | $0.72 | $0.17 ($0.12 to $0.26) | 23.5 (19 to 32) | 3 of 4 |
-| LocalSend v1.19.0, 4 personas, same brief and APK | [45780746421](https://github.com/pierridotite/mobile-agent-testers/actions/runs/45780746421) | 4 | $0.78 | $0.21 ($0.16 to $0.21) | 25.5 (21 to 29) | 2 of 4 |
-| LocalSend v1.19.0, 4 personas, same brief and APK | [45780760755](https://github.com/pierridotite/mobile-agent-testers/actions/runs/45780760755) | 4 | $0.75 | $0.18 ($0.17 to $0.21) | 24 (21 to 24) | 3 of 4 |
-| LocalSend v1.19.0, 4 personas, same brief and APK | [45780775770](https://github.com/pierridotite/mobile-agent-testers/actions/runs/45780775770) | 4 | $0.66 | $0.17 ($0.15 to $0.18) | 24 (19 to 28) | 2 of 4 |
+| LocalSend v1.19.0, 10 personas, same inputs | 45701272440 | 10 | $2.19 | $0.20 ($0.18 to $0.36) | 22.5 (19 to 46) | 5 of 10 |
+| LocalSend v1.19.0, 10 personas, same inputs | 45706788156 | 10 | $2.08 | $0.21 ($0.16 to $0.26) | 24.5 (17 to 30) | 5 of 10 |
+| LocalSend v1.19.0, 4 personas, same brief and APK | 45779353667 | 4 | $0.99 | $0.23 ($0.21 to $0.31) | 29.5 (29 to 31) | 2 of 4 |
+| LocalSend v1.19.0, 4 personas, same brief and APK | 45780731867 | 4 | $0.72 | $0.17 ($0.12 to $0.26) | 23.5 (19 to 32) | 3 of 4 |
+| LocalSend v1.19.0, 4 personas, same brief and APK | 45780746421 | 4 | $0.78 | $0.21 ($0.16 to $0.21) | 25.5 (21 to 29) | 2 of 4 |
+| LocalSend v1.19.0, 4 personas, same brief and APK | 45780760755 | 4 | $0.75 | $0.18 ($0.17 to $0.21) | 24 (21 to 24) | 3 of 4 |
+| LocalSend v1.19.0, 4 personas, same brief and APK | 45780775770 | 4 | $0.66 | $0.17 ($0.15 to $0.18) | 24 (19 to 28) | 2 of 4 |
 
 ### 4. What one agent costs, every run with a cost line
 
@@ -93,7 +93,7 @@ From 2026-11-16 to 2026-12-18, every attempt counted.
 
 The issues not checked on the screenshots are as the agents reported them: their false rate is not known.
 
-**Repairs that call a model.** When a kept trace stops on a changed app, `repair` asks the agent for one new action and `ecr repair` accepts it only if the replay then passes with the same checks. On 21 changed LocalSend builds (the [ECR paper](https://doi.org/10.5281/zenodo.24565285)): 21 repair runs, $8.22 of model usage, 25 accepted proposals, all on reworded text. None was accepted when a dialog was added before the target, by design: that needs a new step, so it counts as "explore again". None was accepted when the app's behaviour changed, and no such build ended green. An AI assistant judged the 25 accepted repairs right; no person checked them.
+**Repairs that call a model.** When a kept trace stops on a changed app, `repair` asks the agent for one new action and `ecr repair` accepts it only if the replay then passes with the same checks. On 21 changed LocalSend builds (the ECR paper): 21 repair runs, $8.22 of model usage, 25 accepted proposals, all on reworded text. None was accepted when a dialog was added before the target, by design: that needs a new step, so it counts as "explore again". None was accepted when the app's behaviour changed, and no such build ended green. An AI assistant judged the 25 accepted repairs right; no person checked them.
 
 **Environment.** In 133 runs of `agent-testers.yml`, no device job failed. 10 of 155 builds failed (their logs are kept private: some were wrong inputs, some the registry or the runner) and 8 runs needed a second attempt. On 18 December, 10 runs of `replay-check.yml` started at the same minute: 8 recorded and replayed the demo path, 2 never built, because Maven Central answered 429 Too Many Requests to Gradle. Starting many runs at once is itself a cause of failure; one at a time, the 10 earlier runs all passed.
 

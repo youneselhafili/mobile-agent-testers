@@ -8,7 +8,7 @@
  "cost_source": "agent status line of the public log, rounded to the cent",
  "runs": {
   "haiku": {
-   "run": "https://github.com/pierridotite/mobile-agent-testers/actions/runs/46881426425",
+   "run": "https://github.com/youneselhafili/mobile-agent-testers/actions/runs/46881426425",
    "model": "claude-haiku-5-5",
    "agents": [
     {
@@ -76,7 +76,7 @@
    "turns": 408
   },
   "sonnet": {
-   "run": "https://github.com/pierridotite/mobile-agent-testers/actions/runs/46881439882",
+   "run": "https://github.com/youneselhafili/mobile-agent-testers/actions/runs/46881439882",
    "model": "claude-sonnet-5-5",
    "agents": [
     {

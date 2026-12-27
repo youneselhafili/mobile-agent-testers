@@ -34,7 +34,7 @@ What is tested, what is pinned, how to update, and how to remove the tool.
 Your testers repo was created from this template, so it does not update on its own and does not share its git history. To take a new release, copy the tool's files from it and keep your own briefs, personas and traces:
 
 ```bash
-git remote add upstream https://github.com/pierridotite/mobile-agent-testers   # once
+git remote add upstream <address of the repository you take it from>   # once
 git fetch upstream --tags
 git checkout v0.3.1 -- scripts tests .github/workflows SYSTEM_PROMPT.md   # the release you want
 python3 -m unittest discover -s tests -q
@@ -49,6 +49,6 @@ Removing the tool leaves nothing behind outside your testers repo:
 - Delete the testers repo, or its workflow file. No service, server or account of ours to cancel.
 - Delete the secrets it used (`CLAUDE_CODE_OAUTH_TOKEN` or `ANTHROPIC_API_KEY`, `ARTIFACT_PASSPHRASE`, `SOURCE_REPO_TOKEN`, `BUILD_ARGS`, `REPLAY_PARAMS`), and revoke the Claude token if you made one for it.
 - Delete the key pair in `~/.mobile-agent-testers/` on your machine once you no longer need old results.
-- What you keep stays usable without it: reports are Markdown and PNG, findings are JSON, and the compiled replays are plain [Maestro](https://maestro.dev) flows that run with `maestro test` and no model. The trace format is the open [ECR](https://github.com/pierridotite/explore-compile-replay) format, MIT licensed.
+- What you keep stays usable without it: reports are Markdown and PNG, findings are JSON, and the compiled replays are plain [Maestro](https://maestro.dev) flows that run with `maestro test` and no model. The trace format is the open ECR format, MIT licensed.
 
 The app under test is never changed: no SDK, no dependency, no code added to it.

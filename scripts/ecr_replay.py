@@ -4,7 +4,7 @@ Usage: python3 scripts/ecr_replay.py <results dir of one persona> --ecr <checkou
            [--persona ID] [--timeout seconds]
 
 Reads trace.json and trace.params.json (scripts/ecr_trace.py), compiles the trace to a
-Maestro flow with Explore-Compile-Replay (https://github.com/pierridotite/explore-compile-replay)
+Maestro flow with Explore-Compile-Replay (ECR)
 and replays it with Maestro. Writes in the results dir:
 - <trace id>.flow.yaml: the compiled flow
 - replay.json: the result: status, the step where it stopped and why, the time
