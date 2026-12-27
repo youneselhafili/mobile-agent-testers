@@ -4,8 +4,8 @@
 # 2. sets the ARTIFACT_PASSPHRASE secret
 # 3. asks for your Claude token (subscription) or API key and stores it as a secret
 # 4. asks for the GitHub token that reads the private code of the app under test, and stores it as a secret
-# 5. commits and pushes the public key
-param([string]$App = "anylens")
+# 5. commits and pushes the public key and the app's settings
+param([string]$App = "myapp")   # the folder of apps/ to test
 $ErrorActionPreference = "Continue"
 if (-not (Get-Command gh -ErrorAction SilentlyContinue)) { Write-Host "Install the GitHub CLI: winget install --id GitHub.cli"; exit 1 }
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) { Write-Host "Install Git: winget install --id Git.Git"; exit 1 }
@@ -19,6 +19,10 @@ if (-not $openssl) {
 }
 if (-not $openssl) { Write-Host "openssl not found: install Git for Windows (winget install --id Git.Git)"; exit 1 }
 
+$file = "apps/$App/app.json"
+if (-not (Test-Path $file)) { Write-Host "$file is missing"; exit 1 }
+$source = (Get-Content -Raw -Encoding UTF8 $file | ConvertFrom-Json).source_repo
+if ($source -eq "your-name/your-app") { Write-Host "First write your app in ${file}: source_repo and app_id"; exit 1 }
 $repo = gh repo view --json nameWithOwner -q .nameWithOwner
 Write-Host "Setting up agent testers for $repo"
 if ((gh repo view --json visibility -q .visibility) -eq "PRIVATE") {
@@ -79,7 +83,6 @@ if (($secrets -notcontains "CLAUDE_CODE_OAUTH_TOKEN") -and ($secrets -notcontain
 }
 
 # The code of the app is in another repository. When that one is private, the run needs a token that only reads it
-$source = (Get-Content -Raw -Encoding UTF8 (Join-Path (Join-Path "apps" $App) "app.json") | ConvertFrom-Json).source_repo
 if ($source -and ($source -ne $repo) -and ($secrets -notcontains "SOURCE_REPO_TOKEN") -and ((gh repo view $source --json visibility -q .visibility) -ne "PUBLIC")) {
   Write-Host ""
   Write-Host "Access to the code of $source (private). Create a token that only reads it:"
@@ -105,12 +108,12 @@ if ($source -and ($source -ne $repo) -and ($secrets -notcontains "SOURCE_REPO_TO
   Write-Host "Secret SOURCE_REPO_TOKEN set"
 }
 
-git add results_public.pem
+git add results_public.pem $file
 git diff --cached --quiet
-if ($LASTEXITCODE -ne 0) { git commit -qm "Add results public key"; git push -q; Write-Host "Public key committed and pushed" }
+if ($LASTEXITCODE -ne 0) { git commit -qm "Set up the testers"; git push -q; Write-Host "Public key and app settings committed and pushed" }
 Write-Host ""
-Write-Host "Done. Nothing has run yet. This starts two testers, on your Claude plan:"
-Write-Host "  gh workflow run agent-testers.yml"
+Write-Host "Done. Nothing has run yet. This starts two testers, on your Claude plan or key:"
+Write-Host ("  gh workflow run agent-testers.yml" + $(if ($App -ne "myapp") { " -f app=$App" }))
 Write-Host "Follow it:"
 Write-Host "  gh run watch"
 Write-Host "Then open the report:"

@@ -58,7 +58,7 @@ def state(root):
 
 
 def drawn(root, img, app_id):
-    """Extra parts of the state for an app that draws its own screen (a game, or egui as in AnyLens): its
+    """Extra parts of the state for an app that draws its own screen (a game, for example): its
     tree names nothing and never changes, so without this every screenshot would count as the same one.
     A coarse grey copy of the picture, below the status bar. Empty for any other app."""
     mine = [n for n in root.iter("node") if app_id and n.get("package") == app_id]

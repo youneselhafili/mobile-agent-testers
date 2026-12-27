@@ -28,8 +28,8 @@ class AppSettings(unittest.TestCase):
             self.assertLessEqual(set(s["android_personas"].split(",")), ids)
 
     def test_an_input_wins_and_a_typing_error_stops(self):
-        self.assertEqual(app_settings.settings("anylens", {"REF": "v2"})["ref"], "v2")
-        for wrong in ("../anylens", "nothing", ""):
+        self.assertEqual(app_settings.settings("myapp", {"REF": "v2"})["ref"], "v2")
+        for wrong in ("../myapp", "nothing", ""):
             with self.assertRaises(SystemExit):
                 app_settings.settings(wrong, {})
         with tempfile.TemporaryDirectory() as d:

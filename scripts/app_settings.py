@@ -1,6 +1,6 @@
 """Settings of the app under test, from apps/<app>/app.json, for the workflow.
 
-A workflow input that is not empty wins over the file. To test another app: copy apps/anylens/app.json
+A workflow input that is not empty wins over the file. To test another app: copy apps/myapp/app.json
 to apps/<your app>/app.json, change it, and run the workflow with app=<your app>.
 Env: APP (folder name) and one variable per key of KEYS, in capitals. Prints key=value for $GITHUB_OUTPUT.
 """

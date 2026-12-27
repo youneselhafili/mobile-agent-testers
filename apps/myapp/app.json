@@ -1,0 +1,6 @@
+{
+  "source_repo": "your-name/your-app",
+  "app_id": "com.example.yourapp",
+  "android_personas": "salma,mehdi",
+  "brief": "AGENT_BRIEF.md"
+}

@@ -1,6 +1,6 @@
 """The report of a collected run in Darija: one page to open in a browser, the worst problem first, each
 with its screenshot. No model is called: the testers write the Darija texts themselves (the findings.json
-of briefs/anylens.md and AGENT_BRIEF.md). An issue without them is shown with its English title.
+of AGENT_BRIEF.md). An issue without them is shown with its English title.
 
 The same problem reported by both testers is shown once, merged as in SUMMARY.md (scripts/triage.py).
 Usage: python3 scripts/rapport.py <collected_run_dir>     writes <collected_run_dir>/RAPPORT.html
